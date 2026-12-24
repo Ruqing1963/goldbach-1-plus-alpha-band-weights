@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.toc
+*.synctex.gz
+paper12_goldbach_1_plus_alpha_draft.log

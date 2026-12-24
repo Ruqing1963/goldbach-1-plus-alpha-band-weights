@@ -1,0 +1,177 @@
+==============================================================================
+A. Calibration against printed constants
+==============================================================================
+  LL (5.12) g1  = (53/2)e^-g f(53/8)             14.87844   printed  14.87710   diff +1.3e-03
+  LL (5.16) g2  = (33/2)e^-g f(33/8)              9.11587   printed   9.11587   diff +1.1e-06
+  LL (5.40) g3  = 8 log(10/9)                     0.84288   printed   0.84289   diff -5.9e-06
+  LL (5.42) g8  = 8 x mass(p1p2p3, t1>=3/11)      0.60961   printed   0.60962   diff -8.4e-06
+  LL (6.9)  t1  = 12 e^-g f(48/7)                 6.73746   printed   6.73680   diff +6.6e-04
+  LL (6.19) t4  single marks to x^(1/3)           9.65920   printed   9.65921   diff -6.0e-06
+  LL (6.21) t5  single marks to x^(2/7)           8.37847   printed   8.37847   diff -3.8e-07
+  LL (6.23) t6  pairs in [1/12,1/7]^2             0.96238   printed   0.96223   diff +1.5e-04
+  LL (6.24) t7  pairs [1/12,1/7]x[1/7,2/7]        1.91746   printed   1.90760   diff +9.9e-03
+     same, f_1 formula kept for s<2 (as printed)    1.90760   printed   1.90760   diff +1.9e-06
+  LL (6.35) t3  = 2(log(4/3)+1/4)                 1.07536   printed   1.07537   diff -5.9e-06
+  LL (6.33) t8  switched, level (2+v)/4           0.16037   printed   0.16037   diff -2.8e-06
+
+Two-term transfer  D_b >= c - K log(1/b)   =>   b* = exp(-c/K),  alpha* = 1 + b*
+  Li--Liu 12-term weight, (5.51)               c=0.843320 K=8.000000  alpha*=1.899951   stated 1.9
+  Wu 0.899 with switched price 8               c=0.899000 K=8.000000  alpha*=1.893709   stated 1.894
+  GLLSY Prop. 2.2 / Prop. 2.3 (eight bands)    c=2.059881 K=6.760991  alpha*=1.737366   stated 1.73736556
+  GLLSY (8) (twelve bands, W<=18)              c=2.303381 K=6.661200  alpha*=1.707661   stated 1.7077
+  Li--Liu: constant needed at alpha=1.9 is 8 log(10/9) = 0.8429 (printed 0.8429)
+Twin primes: D_b >= c - 2(log(1/b)+1-b)   (sector priced with level 1-t, Li--Liu (6.35))
+  Li--Liu twin weight, (6.49)                  c=1.11159  alpha*=1.74226   stated 1.75
+  Cai 1.13 with Li--Liu sector bound           c=1.13000  alpha*=1.73834   stated None
+  Wu 1.104 with Li--Liu sector bound           c=1.10400  alpha*=1.74388   stated None
+
+==============================================================================
+B. Band weights: fixed weight versus LP optimum, with per-band choice of bound
+==============================================================================
+
+Scan of alpha0 (LP optimum, single + pair marks): constant at b=1 and threshold
+  GB-BV  alpha0 = 1/10.00 patterns   2364   c(b=1) = 0.75295   threshold alpha = 1.91022   (1.6s)
+  GB-BV  alpha0 = 1/12.00 patterns   3928   c(b=1) = 0.88240   threshold alpha = 1.89557   (3.2s)
+  GB-BV  alpha0 = 1/13.27 patterns   5101   c(b=1) = 0.93854   threshold alpha = 1.88934   (5.1s)
+  GB-BV  alpha0 = 1/14.00 patterns   7604   c(b=1) = 0.93790   threshold alpha = 1.88940   (11.1s)
+  GB-BV  alpha0 = 1/15.00 patterns   9481   c(b=1) = 0.89900   threshold alpha = 1.89374   (23.5s)
+  TW-LL  alpha0 = 1/10.00 patterns   2364   c(b=1) = 1.09119   threshold alpha = 1.74664   (2.6s)
+  TW-LL  alpha0 = 1/11.00 patterns   3860   c(b=1) = 1.12730   threshold alpha = 1.73895   (4.6s)
+  TW-LL  alpha0 = 1/12.00 patterns   3928   c(b=1) = 1.13553   threshold alpha = 1.73718   (4.6s)
+  TW-LL  alpha0 = 1/13.00 patterns   4809   c(b=1) = 1.11890   threshold alpha = 1.74072   (6.4s)
+
+[GB-BV] Goldbach, level 1/2 ; alpha0 = 0.10000 ; 21 marked bands ; 9 pair marks ; 2364 patterns of rank >= 3 (0.6s)
+    mass check  1 + rank2 + rank>=3 = 5.61459   w(1/a0)/a0 = 5.61459
+    root term = 11.20945
+    fixed weight (1/2 below N^(1/3), direct sieve):   c(b=1) = 0.68952   threshold alpha = 1.91742
+    LP optimum (single marks only):   c(b=1) = 0.75295   threshold alpha = 1.91022
+    LP optimum (single + pair marks) :   c(b=1) = 0.75295   threshold alpha = 1.91022
+    balance at the threshold: root 11.2094 - marks 7.7416 + pairs 0.0000 - switched(Omega>=3) 2.7149 ; 139 of 2364 patterns have W>0, max W = 1.000
+    optimal single-mark coefficients at the threshold (band, phi, cheaper bound):
+      [0.1000, 0.1300)  phi = 0.5000   direct 3.036  switched 11.785  -> direct
+      [0.1300, 0.1429)  phi = 0.5000   direct 1.111  switched 4.236  -> direct
+      [0.1429, 0.1600)  phi = 0.5000   direct 1.358  switched 5.090  -> direct
+      [0.1600, 0.1900)  phi = 0.5000   direct 2.145  switched 7.719  -> direct
+      [0.1900, 0.2143)  phi = 0.5000   direct 1.615  switched 5.403  -> direct
+      [0.2143, 0.2500)  phi = 0.5000   direct 2.301  switched 6.924  -> direct
+      [0.2500, 0.2857)  phi = 0.5000   direct 2.301  switched 5.998  -> direct
+      [0.2857, 0.3100)  phi = 0.5000   direct 1.615  switched 3.664  -> direct
+      [0.4000, 0.4100)  phi = 0.0000   direct 1.040  switched 1.109  -> direct
+      [0.4100, 0.4200)  phi = 0.0000   direct 1.135  switched 1.082  -> switched
+      [0.4200, 0.4300)  phi = 0.0000   direct 1.256  switched 1.057  -> switched
+      [0.4300, 0.4400)  phi = 0.0000   direct 1.417  switched 1.033  -> switched
+      [0.4400, 0.4500)  phi = 0.0000   direct 1.638  switched 1.009  -> switched
+      [0.4500, 0.4600)  phi = 0.0000   direct 1.961  switched 0.987  -> switched
+      [0.4600, 0.4700)  phi = 0.0000   direct 2.474  switched 0.966  -> switched
+      [0.4700, 0.4800)  phi = 0.0000   direct 3.412  switched 0.946  -> switched
+      [0.4800, 0.4900)  phi = 0.0000   direct 5.710  switched 0.926  -> switched
+      [0.4900, 0.5000)  phi = 0.0000   direct 71.502  switched 0.907  -> switched
+    weights 1 - phi on the excluded sector t > tau_b = 0.4765 : max phi = 0.00e+00
+    time 3.5s
+
+[GB-BV] Goldbach, level 1/2 ; alpha0 = 0.07536 ; 23 marked bands ; 18 pair marks ; 5101 patterns of rank >= 3 (0.8s)
+    mass check  1 + rank2 + rank>=3 = 7.45057   w(1/a0)/a0 = 7.45057
+    root term = 14.90090
+    fixed weight (1/2 below N^(1/3), direct sieve):   c(b=1) = 0.42493   threshold alpha = 1.94827
+    LP optimum (single marks only):   c(b=1) = 0.42493   threshold alpha = 1.94830
+    LP optimum (single + pair marks) :   c(b=1) = 0.93854   threshold alpha = 1.88934
+    pair marks: psi[0,0]=0.250, psi[0,1]=0.250, psi[0,2]=0.250, psi[0,3]=0.250, psi[0,4]=0.125, psi[1,1]=0.250, psi[1,2]=0.250, psi[1,3]=0.250, psi[1,4]=0.125, psi[2,2]=0.250, psi[2,3]=0.250
+    balance at the threshold: root 14.9009 - marks 12.8293 + pairs 1.4334 - switched(Omega>=3) 2.5664 ; 1569 of 5101 patterns have W>0, max W = 10.000
+    optimal single-mark coefficients at the threshold (band, phi, cheaper bound):
+      [0.0754, 0.1054)  phi = 0.6250   direct 4.996  switched 19.974  -> direct
+      [0.1054, 0.1429)  phi = 0.6250   direct 4.546  switched 18.148  -> direct
+      [0.1429, 0.1654)  phi = 0.6250   direct 2.191  switched 8.718  -> direct
+      [0.1654, 0.1954)  phi = 0.6250   direct 2.515  switched 9.937  -> direct
+      [0.1954, 0.2143)  phi = 0.5000   direct 1.414  switched 5.512  -> direct
+      [0.2143, 0.2254)  phi = 0.3750   direct 0.781  switched 3.003  -> direct
+      [0.2254, 0.2554)  phi = 0.3750   direct 2.001  switched 7.449  -> direct
+      [0.2554, 0.2857)  phi = 0.3750   direct 1.964  switched 6.695  -> direct
+      [0.2857, 0.3154)  phi = 0.3750   direct 1.981  switched 5.884  -> direct
+      [0.3154, 0.3333)  phi = 0.3750   direct 1.263  switched 3.304  -> direct
+      [0.3333, 0.3454)  phi = 0.2500   direct 0.883  switched 2.112  -> direct
+      [0.4000, 0.4100)  phi = 0.0000   direct 1.040  switched 1.472  -> direct
+      [0.4100, 0.4200)  phi = 0.0000   direct 1.135  switched 1.436  -> direct
+      [0.4200, 0.4300)  phi = 0.0000   direct 1.256  switched 1.403  -> direct
+      [0.4300, 0.4400)  phi = 0.0000   direct 1.417  switched 1.370  -> switched
+      [0.4400, 0.4500)  phi = 0.0000   direct 1.638  switched 1.339  -> switched
+      [0.4500, 0.4600)  phi = 0.0000   direct 1.961  switched 1.310  -> switched
+      [0.4600, 0.4700)  phi = 0.0000   direct 2.474  switched 1.282  -> switched
+      [0.4700, 0.4800)  phi = 0.0000   direct 3.412  switched 1.255  -> switched
+      [0.4800, 0.4900)  phi = 0.0000   direct 5.710  switched 1.229  -> switched
+      [0.4900, 0.5000)  phi = 0.0000   direct 71.502  switched 1.204  -> switched
+    weights 1 - phi on the excluded sector t > tau_b = 0.4707 : max phi = 0.00e+00
+    time 10.2s
+
+[TW-LL] twin primes, Li--Liu Section 6 levels ; alpha0 = 0.08333 ; 23 marked bands ; 23 pair marks ; 3928 patterns of rank >= 3 (0.7s)
+    mass check  1 + rank2 + rank>=3 = 6.73751   w(1/a0)/a0 = 6.73751
+    root term = 6.73746
+    fixed weight (1/2 below N^(1/3), direct sieve):   c(b=1) = 0.88743   threshold alpha = 1.79089
+    LP optimum (single marks only):   c(b=1) = 0.88743   threshold alpha = 1.79089
+    LP optimum (single + pair marks) :   c(b=1) = 1.13553   threshold alpha = 1.73718
+    pair marks: psi[0,0]=0.333, psi[0,1]=0.333, psi[0,2]=0.278, psi[0,3]=0.222, psi[0,4]=0.167, psi[0,5]=0.167, psi[0,6]=0.111, psi[0,7]=0.056, psi[1,1]=0.333, psi[1,2]=0.278, psi[1,3]=0.222, psi[1,4]=0.167, psi[1,5]=0.167, psi[1,6]=0.111, psi[1,7]=0.056, psi[2,2]=0.222, psi[2,3]=0.167, psi[2,4]=0.111, psi[2,5]=0.111, psi[2,6]=0.028, psi[3,3]=0.111, psi[3,4]=0.056
+    balance at the threshold: root 6.7375 - marks 5.3156 + pairs 0.7783 - switched(Omega>=3) 1.0646 ; 1629 of 3928 patterns have W>0, max W = 12.000
+    optimal single-mark coefficients at the threshold (band, phi, cheaper bound):
+      [0.0833, 0.1133)  phi = 0.6667   direct 2.072  switched 6.973  -> direct
+      [0.1133, 0.1429)  phi = 0.6667   direct 1.561  switched 5.260  -> direct
+      [0.1429, 0.1733)  phi = 0.6111   direct 1.305  switched 4.450  -> direct
+      [0.1733, 0.2033)  phi = 0.5556   direct 1.081  switched 3.721  -> direct
+      [0.2033, 0.2143)  phi = 0.5000   direct 0.357  switched 1.234  -> direct
+      [0.2143, 0.2333)  phi = 0.5000   direct 0.582  switched 1.997  -> direct
+      [0.2333, 0.2633)  phi = 0.4444   direct 0.839  switched 2.806  -> direct
+      [0.2633, 0.2857)  phi = 0.3889   direct 0.581  switched 1.911  -> direct
+      [0.2857, 0.3233)  phi = 0.3333   direct 1.006  switched 2.894  -> direct
+      [0.3233, 0.3333)  phi = 0.3333   direct 0.275  switched 0.705  -> direct
+      [0.3833, 0.4000)  phi = 0.0000   direct 0.787  switched 0.959  -> direct
+      [0.4000, 0.4100)  phi = 0.0000   direct 0.520  switched 0.559  -> direct
+      [0.4100, 0.4200)  phi = 0.0000   direct 0.568  switched 0.555  -> switched
+      [0.4200, 0.4300)  phi = 0.0000   direct 0.628  switched 0.551  -> switched
+      [0.4300, 0.4400)  phi = 0.0000   direct 0.709  switched 0.548  -> switched
+      [0.4400, 0.4500)  phi = 0.0000   direct 0.819  switched 0.546  -> switched
+      [0.4500, 0.4600)  phi = 0.0000   direct 0.980  switched 0.543  -> switched
+      [0.4600, 0.4700)  phi = 0.0000   direct 1.237  switched 0.542  -> switched
+      [0.4700, 0.4800)  phi = 0.0000   direct 1.706  switched 0.540  -> switched
+      [0.4800, 0.4900)  phi = 0.0000   direct 2.855  switched 0.540  -> switched
+      [0.4900, 0.5000)  phi = 0.0000   direct 35.751  switched 0.539  -> switched
+    weights 1 - phi on the excluded sector t > tau_b = 0.4244 : max phi = 0.00e+00
+    time 9.6s
+
+[GB-PROJ] Goldbach, displayed levels of 2612.04463 (projection) ; alpha0 = 0.09000 ; 22 marked bands ; 9 pair marks ; 2577 patterns of rank >= 3 (0.6s)
+    mass check  1 + rank2 + rank>=3 = 6.23844   w(1/a0)/a0 = 6.23844
+    root term = 12.47610
+    fixed weight (1/2 below N^(1/3), direct sieve):   c(b=1) = 1.35888   threshold alpha = 1.81792
+    LP optimum (single marks only):   c(b=1) = 1.54378   threshold alpha = 1.79590
+    LP optimum (single + pair marks) :   c(b=1) = 1.61563   threshold alpha = 1.78748
+    pair marks: psi[0,0]=0.333, psi[0,1]=0.250, psi[0,2]=0.208, psi[0,3]=0.125, psi[0,4]=0.125, psi[1,1]=0.167, psi[1,2]=0.125, psi[1,3]=0.042, psi[2,2]=0.083
+    balance at the threshold: root 12.4761 - marks 7.9699 + pairs 0.4606 - switched(Omega>=3) 3.3511 ; 678 of 2577 patterns have W>0, max W = 9.333
+    optimal single-mark coefficients at the threshold (band, phi, cheaper bound):
+      [0.0900, 0.1200)  phi = 0.6667   direct 3.596  switched 12.134  -> direct
+      [0.1200, 0.1429)  phi = 0.5833   direct 2.181  switched 7.354  -> direct
+      [0.1429, 0.1800)  phi = 0.5417   direct 2.896  switched 9.748  -> direct
+      [0.1800, 0.2100)  phi = 0.4583   direct 1.940  switched 6.502  -> direct
+      [0.2100, 0.2400)  phi = 0.4583   direct 1.754  switched 5.632  -> direct
+      [0.2400, 0.2700)  phi = 0.3333   direct 1.859  switched 4.968  -> direct
+      [0.2700, 0.2857)  phi = 0.3333   direct 1.019  switched 2.386  -> direct
+      [0.2857, 0.3000)  phi = 0.0833   direct 0.942  switched 2.058  -> direct
+      [0.3900, 0.4000)  phi = 0.0000   direct 0.965  switched 1.068  -> direct
+      [0.4000, 0.4100)  phi = 0.0000   direct 1.040  switched 1.041  -> direct
+      [0.4100, 0.4200)  phi = 0.0000   direct 1.135  switched 1.016  -> switched
+      [0.4200, 0.4300)  phi = 0.0000   direct 1.256  switched 0.992  -> switched
+      [0.4300, 0.4400)  phi = 0.0000   direct 1.417  switched 0.970  -> switched
+      [0.4400, 0.4500)  phi = 0.0000   direct 1.638  switched 0.948  -> switched
+      [0.4500, 0.4600)  phi = 0.0000   direct 1.961  switched 0.927  -> switched
+      [0.4600, 0.4700)  phi = 0.0000   direct 2.474  switched 0.907  -> switched
+      [0.4700, 0.4800)  phi = 0.0000   direct 3.412  switched 0.888  -> switched
+      [0.4800, 0.4900)  phi = 0.0000   direct 5.710  switched 0.870  -> switched
+      [0.4900, 0.5000)  phi = 0.0000   direct 71.502  switched 0.852  -> switched
+    weights 1 - phi on the excluded sector t > tau_b = 0.4406 : max phi = 0.00e+00
+    time 4.2s
+
+==============================================================================
+Summary (floating point)
+==============================================================================
+  GB-BV-classical fixed alpha 1.91742 | LP alpha 1.91022 | LP constant at b=1: 0.75295
+  GB-BV    fixed alpha 1.94827 | LP alpha 1.88934 | LP constant at b=1: 0.93854
+  TW-LL    fixed alpha 1.79089 | LP alpha 1.73718 | LP constant at b=1: 1.13553
+  GB-PROJ  fixed alpha 1.81792 | LP alpha 1.78748 | LP constant at b=1: 1.61563
+  literature: Goldbach 1.9 (Li--Liu), 1.699998 (GLLSY preprint); twin 1.75 (Li--Liu), 1.67293 / 1.67440 (Zenodo)
+  total time 93.2s
