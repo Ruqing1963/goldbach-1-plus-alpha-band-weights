@@ -15,7 +15,13 @@ Every term is bounded on the safe side:
     its largest possible value; cells that may or may not meet the last band are all counted.
 Rounding: every sum has non-negative terms only, so the floating-point error of a sum of n terms
 is at most n*2^-53 relative; each result is moved by a factor 1 +- 1e-9 in the safe direction.
+The factor also has to cover the delay recursion, the nested convolutions, the conversion of
+arguments to mesh indices (one extra mesh cell is taken there) and the final additions; the
+budget is written out before the final result below and in the paper.  Printed end points are
+rounded outward.
 This is an enclosure with a-priori rounding bounds, not an operation-by-operation interval library.
+The proof in the paper refers to the default argument 32; other arguments (e.g. 48) are runs of
+the same program and serve as a robustness check only.
 
 What it does NOT check: the inequality D_{1,2}(N) >= (Lambda_1 - eps) H_N itself (Theorem 1.1(i)).
 Single thread.
@@ -231,18 +237,31 @@ say("   upper bound by rank: " + ", ".join("%d: %.4f" % (r, v) for r, v in sorte
 # ------------------------------------------------------------------ result
 L_lo = root_lo - marks_up + pairs_lo - sw_up
 L_up = root_up - marks_lo + pairs_up - sw_lo
+# Printed end points are rounded OUTWARD to six decimals (floor for the lower end, ceil for the
+# upper end); "%.6f" alone rounds to nearest and may print a lower end that is too large.
+# Rounding budget (see the paper, Section 4.1): the relative rounding error of each of the four
+# terms is below 3e-10 (delay recursion: 5 levels of cumulative sums of 1e5 terms; pattern masses:
+# at most 11 nested convolutions of at most NN terms; cell sums of at most 1.44e6 terms), which is
+# covered by the factor 1 +- PAD = 1 +- 1e-9 applied to each term; the three final additions
+# contribute at most 1e-14 absolutely.  The outward rounding to six decimals is a further margin.
+L_lo6 = math.floor(L_lo * 1e6) / 1e6
+L_up6 = math.ceil(L_up * 1e6) / 1e6
 say("")
-say("Lambda_1(weight) in [%.6f, %.6f]" % (L_lo, L_up))
-say("guaranteed lower bound: Lambda_1 >= %.6f   (Wu 2008: 0.899; first engine, float: 0.9385)" % L_lo)
+say("Lambda_1(weight): program end points [%.10f, %.10f]" % (L_lo, L_up))
+say("Lambda_1(weight) in [%.6f, %.6f]   (rounded outward)" % (L_lo6, L_up6))
+say("guaranteed lower bound: Lambda_1 >= %.6f   (Wu 2008: 0.899; first engine, float: 0.9385)" % L_lo6)
 if L_lo > 0:
-    b = math.exp(-L_lo / 8)
-    say("since phi = 0 above N^0.3455, Lambda_b = Lambda_1 - 8 log(1/b) for b >= 0.53; positive for b > %.6f, alpha > %.6f"
-        % (b * (1 + 1e-9), 1 + b * (1 + 1e-9)))
+    b = math.exp(-L_lo6 / 8)
+    b6 = math.ceil(b * (1 + 1e-9) * 1e6) / 1e6
+    say("since phi = 0 above N^0.3455, Lambda_b = Lambda_1 - 8 log(1/b) for b >= 0.53; positive for b >= %.6f, alpha >= %.6f"
+        % (b6, 1 + b6))
+    say("margin at b = 0.8897: Lambda_b >= %.6f" % (math.floor((L_lo6 - 8 * math.log(1 / 0.8897) * (1 + 1e-12)) * 1e6) / 1e6))
 say("time %.1fs" % (time.time() - T0))
 json.dump({"alpha0": str(A0), "edges_over_2000": EDGE, "phi": [str(x) for x in PHI],
            "psi": {"%d,%d" % k: str(v) for k, v in PSI.items()}, "cells": NN,
            "root": [root_lo, root_up], "marks": [marks_lo, marks_up], "pairs": [pairs_lo, pairs_up],
-           "switched": [sw_lo, sw_up], "Lambda1": [L_lo, L_up], "n_positive_patterns": len(pos),
+           "switched": [sw_lo, sw_up], "Lambda1": [L_lo, L_up], "Lambda1_outward_6dp": [L_lo6, L_up6],
+           "n_patterns": len(pats), "n_positive_patterns": len(pos),
            "seconds": time.time() - T0},
           open(os.path.join(HERE, "verify_constant_enclosure_%d.json" % MULT), "w"), indent=1)
 open(os.path.join(HERE, "verify_constant_enclosure_%d.log" % MULT), "w", encoding="utf-8").write("\n".join(LOG) + "\n")

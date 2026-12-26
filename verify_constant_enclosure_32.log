@@ -9,7 +9,9 @@ patterns of rank >= 3 meeting sum t = 1: 1455 ; with W > 0: 733 ; max W = 99/8 ;
 switched term 8 sum mu_P [W_P]_+ in [2.5557137, 2.5569846]   (cells 1/64000)
    upper bound by rank: 3: 2.5054, 6: 0.0297, 7: 0.0185, 8: 0.0032, 9: 0.0001, 10: 0.0000, 11: 0.0000, 12: 0.0000, 13: 0.0000
 
-Lambda_1(weight) in [0.935865, 0.939884]
-guaranteed lower bound: Lambda_1 >= 0.935865   (Wu 2008: 0.899; first engine, float: 0.9385)
-since phi = 0 above N^0.3455, Lambda_b = Lambda_1 - 8 log(1/b) for b >= 0.53; positive for b > 0.889600, alpha > 1.889600
-time 6.7s
+Lambda_1(weight): program end points [0.9358649697, 0.9398836717]
+Lambda_1(weight) in [0.935864, 0.939884]   (rounded outward)
+guaranteed lower bound: Lambda_1 >= 0.935864   (Wu 2008: 0.899; first engine, float: 0.9385)
+since phi = 0 above N^0.3455, Lambda_b = Lambda_1 - 8 log(1/b) for b >= 0.53; positive for b >= 0.889601, alpha >= 1.889601
+margin at b = 0.8897: Lambda_b >= 0.000896
+time 4.2s

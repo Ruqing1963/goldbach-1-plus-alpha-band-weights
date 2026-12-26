@@ -1,0 +1,17 @@
+weight: alpha0 = 151/2000, band edges /2000 = [151, 211, 286, 331, 391, 429, 667, 691, 2000]
+        phi = ['5/8', '5/8', '5/8', '5/8', '1/2', '3/8', '1/4']
+        psi = {(0, 0): '1/4', (0, 1): '1/4', (0, 2): '1/4', (0, 3): '1/4', (0, 4): '1/8', (1, 1): '1/4', (1, 2): '1/4', (1, 3): '1/4', (1, 4): '1/8', (2, 2): '1/4', (2, 3): '1/4'}
+check: A_-(4) in [1.098608955, 1.098615622], exact log 3 = 1.098612289
+root 8 A_-(6.622517) in [14.8727684, 14.8729397]
+single marks sum phi_i U_i in [12.8008818, 12.8011586]
+pair marks sum psi_ij P_ij in [1.4212397, 1.4235395]
+patterns of rank >= 3 meeting sum t = 1: 1455 ; with W > 0: 733 ; max W = 99/8 ; max rank with W>0: 13
+switched term 8 sum mu_P [W_P]_+ in [2.5558783, 2.5567256]   (cells 1/96000)
+   upper bound by rank: 3: 2.5052, 6: 0.0297, 7: 0.0185, 8: 0.0032, 9: 0.0001, 10: 0.0000, 11: 0.0000, 12: 0.0000, 13: 0.0000
+
+Lambda_1(weight): program end points [0.9361239466, 0.9397190393]
+Lambda_1(weight) in [0.936123, 0.939720]   (rounded outward)
+guaranteed lower bound: Lambda_1 >= 0.936123   (Wu 2008: 0.899; first engine, float: 0.9385)
+since phi = 0 above N^0.3455, Lambda_b = Lambda_1 - 8 log(1/b) for b >= 0.53; positive for b >= 0.889572, alpha >= 1.889572
+margin at b = 0.8897: Lambda_b >= 0.001155
+time 7.9s

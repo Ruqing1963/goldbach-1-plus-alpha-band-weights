@@ -1,37 +1,68 @@
 # Paper 12 — band weights for Proposition (1+α)
 
-Status 2026-12-24: draft, 16 pages. **No exponent below 1.699998 is obtained or claimed.**
+Status 2026-12-26: draft, revised after the internal review of commit 2384bec (version of 2026-12-24).
+**No exponent below 1.699998 is obtained or claimed.**
 
 ## Files
 - `paper12_goldbach_1_plus_alpha_draft.tex/.pdf` — draft.
-- `goldbach_1_plus_alpha_opt.py` — single thread, about 95 s. Writes `.json` and `.log`.
-- `verify_constant_enclosure.py` — independent check of the level-1/2 constant, single thread, 7 s (argument = mesh multiplier, default 32); writes `verify_constant_enclosure_32.json/.log`.
+- `goldbach_1_plus_alpha_opt.py` — single thread, about 95 s. Writes `.json` and `.log`. Floating point, exploratory.
+- `verify_constant_enclosure.py` — independent check of the level-1/2 constant, single thread, 7 s
+  (argument = mesh multiplier, default 32); writes `verify_constant_enclosure_<arg>.json/.log`.
+  The proof in the paper refers to the argument 32. `verify_constant_enclosure_48.json/.log` is a run of the
+  same program on a finer mesh, kept as a stability check only.
 - `make_paper12_figures.py` — `fig1_alpha_history.pdf`, `fig2_oblique_domain.pdf`, `fig3_variational_gain.pdf`.
 
 ## What is in the draft
 - Theorem 1.1 (proved in full at level 1/2 from the linear sieve, Bombieri–Vinogradov, Pan–Ding): for band weights the
   lower bound is a concave piecewise linear functional (a linear programme); switching a marked sum never helps;
-  for α−1 ≥ (1−α0)/(1+α0) the optimal constant is C(1) − 8 log(1/(α−1)) at level 1/2 (transfer identity).
+  transfer identity C(b) = C(1) − 8 log(1/b) at level 1/2 **when the fixed partition has a band edge t\* with
+  1/2 − α0/2 ≤ t\* ≤ τ_b** (for all b ≥ (1−α0)/(1+α0) if 1/2 − α0/2 is itself an edge).
+- Corollary 1.3: D_{1,2}(N) ≥ 0.9358 H_N and Proposition (1+1.8897), level 1/2 only. It uses the explicit weight
+  W\* and the substitution Λ_b(W\*) = Λ_1(W\*) − 8 log(1/b) (b ≥ 0.53), not the transfer identity.
 - Calibration: 11 printed constants of Li–Liu (arXiv:2606.05224) reproduced; the thresholds 1.9, 1.894,
   1.737365562, 1.7077 reproduced from printed constants. Li–Liu (6.24) integrates f_1 where s<2 (harmless).
-- Numerical statement 1.2 (floating point, NOT certified):
+- Numerical statement 1.2 (floating point, NOT certified, exploratory):
   - level 1/2 only, α0 = 1/13.27: constant 0.9385, exponent 1.8893;
   - twin primes, Li–Liu levels, α0 = 1/12: constant 1.1355, exponent 1.7372 (Li–Liu: 1.75).
 
+## Enclosure of Λ_1(W\*) (outward rounding)
+| argument | program end points | six decimals, rounded outward |
+|---|---|---|
+| 32 (used in the proof) | 0.9358649697 … 0.9398836717 | [0.935864, 0.939884] |
+| 48 (stability check)   | 0.9361239466 … 0.9397190393 | [0.936123, 0.939720] |
+
+1455 patterns, 733 with positive weight, in both runs. With the lower end 0.935864: Λ_b(W\*) > 0 for
+b ≥ 0.889601, and Λ_{0.8897}(W\*) ≥ 8.9·10⁻⁴. The earlier text "0.935865" and "all b > 0.8896" rounded inward and
+has been withdrawn.
+
+## Changes of 2026-12-26 (after the internal review)
+1. Proposition 3.6 (remainders): A = 6 instead of A = 1. N/log N is not o(H_N) (take N = 2^k); the remainder is
+   now O(N log^{-6} N), and the multiplicity of each modulus is bounded (at most 1/(2α0) large prime factors).
+2. Proposition 3.7 (switching, main term): the pairs with ap < N/log² N were bounded by N/log N, which is of the
+   order of the main term. They are now grouped by the product m = ap: each m has at most 2/α0 representations,
+   so they number O(N/log² N). Every a belongs to exactly one short interval; no separate end-point count.
+   The closing paragraph on error terms is rewritten accordingly.
+3. Theorem 1.1(iv): the existence of the band edge t\* is now an explicit hypothesis; C(b) refers to the fixed
+   partition; the "exactly when" statement is restricted to the present lower-bound method.
+4. New Lemma 3.9: at level 1/2 the linear-sieve bound is the smaller term of U_i for t ≤ 1/2 − α0
+   (A_+(s) ≤ s for s ≥ 1 and Buchstab's ω ≥ 1/2). This justifies the upper end of the enclosure, which is
+   computed with the linear-sieve term only.
+5. Proposition 4.1: end points rounded outward (0.935864); "positive for b > 0.8896" replaced by the margin at
+   b = 0.8897; a rounding budget covering the delay recursion, the index conversion, the cell sums, the
+   convolutions and the final additions; the run with argument 48 reported as a stability check.
+   `verify_constant_enclosure.py` now prints outward-rounded end points.
+6. Table 2: comparison with Li–Liu and Guo et al. by level of distribution and effectivity.
+
 ## Open points
-1. Corollary 1.3 (D_{1,2}(N) >= 0.9358 H_N, Proposition (1+1.8897), level 1/2 only) now has a written proof:
-   Section 3.4 (Lemmas 3.3-3.5, Propositions 3.6-3.8) proves the level data at level 1/2 from the linear sieve,
-   Bombieri-Vinogradov and Pan-Ding, and `verify_constant_enclosure.py` gives Lambda_1 in [0.935865, 0.939884]
-   for the 7-band weight of Table 5 (monotone enclosures + a-priori rounding bounds; not an
-   operation-by-operation interval library). No `[verify]` mark is left. NOT refereed and not checked by a
-   second person: a constant above Wu's published 0.899 from the same level should be read with that in mind.
-   Not a record claim: preprints with stronger input announce larger constants (e.g. 2.05987).
-   Changes made while writing the proof: the support condition on pair marks is now e_{i+1}+e_{j+1} <= 1/2
-   (Table 5 did not satisfy the old condition with +2 alpha0 for (1,4) and (2,3); the bound is 0 there, as in
-   the program); the sieve error term is (log N)^{-1/3}, so the total error is o(H_N), not O(H_N / log N).
-   The proof covers level 1/2 only; the twin-prime and GB-PROJ lines remain numerical.
-2. Chan (aiXiv:2611.00586), Zhu and Wei (Zenodo), Su–ChatGPT note, and the certificates of arXiv:2612.04463
+1. Corollary 1.3 has a written proof (Section 3.4 and the enclosure). NOT refereed and not checked by a second
+   person beyond the internal review above: a constant above Wu's published 0.899 from the same level should be
+   read with that in mind. Not a record claim: preprints with stronger input announce larger constants
+   (e.g. 2.05987).
+2. The enclosure has a-priori rounding bounds checked by hand (budget in Section 4.1); it is not an
+   operation-by-operation interval computation. The Pan–Ding mean value theorem is quoted, not reproved.
+3. The proof covers level 1/2 only; the twin-prime and GB-PROJ lines remain numerical.
+4. Chan (aiXiv:2611.00586), Zhu and Wei (Zenodo), Su–ChatGPT note, and the certificates of arXiv:2612.04463
    (github.com/Nero-17/goldbach-below-two) were not examined.
-3. The explicit threshold of arXiv:2612.04463 (Theorem 3.12) uses L(s,χ) ≠ 0 for Re s > 1/2 from the
+5. The explicit threshold of arXiv:2612.04463 (Theorem 3.12) uses L(s,χ) ≠ 0 for Re s > 1/2 from the
    verification files of a formal proof.
-4. The line "GB-PROJ" (levels displayed in arXiv:2612.04463 §2.1, exponent 1.7875) is a projection only.
+6. The line "GB-PROJ" (levels displayed in arXiv:2612.04463 §2.1, exponent 1.7875) is a projection only.
