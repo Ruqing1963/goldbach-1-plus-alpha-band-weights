@@ -607,7 +607,13 @@ $A_j\le a<A_{j+1}$, $N^{e}\le p<N^{e'}$ and $ap<N$, then
  y_j^-\le ap<y_j^+,\qquad y_j^-=A_jN^{e},\quad y_j^+=\min(N,\ A_{j+1}N^{e'}).
 \]
 The intervals $[A_j,A_{j+1})$, $0\le j\le J$, are disjoint and cover $[z,N^{1-\alpha_0}]$, so every $a$ in this
-range has exactly one index $j=j(a)$.
+range has exactly one index $j=j(a)$. Let $\mathcal J$ be the set of the $j\le J$ with $A_jN^{e}<N$. For
+$j\in\mathcal J$ we have $y_j^-<y_j^+\le N$, because $A_jN^{e}<A_{j+1}N^{e'}$. For $j\notin\mathcal J$ we have
+$y_j^-\ge N=y_j^+$: the interval $[y_j^-,y_j^+)$ is empty, and there is no pair $(a,p)$ with $a\ge A_j$,
+$p\ge N^{e}$ and $ap<N$. Such $j$ occur, since the integers $a\in\mathcal M$ are
+restricted by the pattern $P'$ and by $a\le N^{1-\alpha_0}$ only and may exceed $N^{1-e}$; they give no pair in
+\eqref{eq:switch1} and no term of the sequence $\mathcal B$ below, and they are left out of all sums over $j$. For a real $y$ we write $\hat y=\lceil y\rceil-1$, so that an
+integer $n$ satisfies $n<y$ if and only if $n\le\hat y$.
 Let $\mathcal B$ be the sequence of the numbers $N-ap$ over all $a\in\mathcal M$ with $a\le N^{1-\alpha_0}$ and all
 primes $p$ with $y_j^-\le ap<y_j^+$, $j=j(a)$. Each pair $(a,p)$ gives one term, so $|\mathcal B|$ is the number
 of these pairs; no pair is counted in two intervals, and no separate count of end points is made. The
@@ -623,13 +629,15 @@ $(a,d)=1$. Let $g_j$ be the indicator function of $\mathcal M\cap[A_j,A_{j+1})\c
 \[
  E_j(y;d)=\sum_{(a,d)=1}g_j(a)\Bigl(\pi(y;a,d,N)-\frac{\pi(y/a)}{\varphi(d)}\Bigr).
 \]
-Then, with the obvious convention at the end points,
+For $j\in\mathcal J$ and $a$ in the support of $g_j$, the number of primes $p$ with $y_j^-\le ap<y_j^+$ is
+$\pi(\hat y_j^+/a)-\pi(\hat y_j^-/a)$, and the number of those with $ap\equiv N\pmod d$ is
+$\pi(\hat y_j^+;a,d,N)-\pi(\hat y_j^-;a,d,N)$; here $\hat y_j^-\le\hat y_j^+\le N$. Hence
 \[
- |\mathcal B_d|-\frac X{\varphi(d)}=\sum_{j\le J}\bigl(E_j(y_j^+;d)-E_j(y_j^-;d)\bigr)-\frac1{\varphi(d)}\sum_{j\le J}\sum_{(a,d)>1}g_j(a)\,\#\{p:\ y_j^-\le ap<y_j^+\}.
+ |\mathcal B_d|-\frac X{\varphi(d)}=\sum_{j\in\mathcal J}\bigl(E_j(\hat y_j^+;d)-E_j(\hat y_j^-;d)\bigr)-\frac1{\varphi(d)}\sum_{j\in\mathcal J}\sum_{(a,d)>1}g_j(a)\,\#\{p:\ y_j^-\le ap<y_j^+\}.
 \]
 If $(a,d)>1$ then a prime $\ell\ge z$ divides both, and the number of pairs $(a,p)$ with $ap<N$ and $\ell\mid a$ is
 at most $\mathcal LN/\ell$. So the last term is $\ll\omega(d)\mathcal LN/(z\varphi(d))$, and its sum over $d<D_0$ is
-$\ll N\mathcal L^{3}/z$. By Lemma~\ref{lem:mvt}(b), applied to each $g_j$ and to the two values $y_j^\pm$,
+$\ll N\mathcal L^{3}/z$. By Lemma~\ref{lem:mvt}(b), applied to each $g_j$, $j\in\mathcal J$, and to the two values $\hat y_j^\pm\le N$,
 \[
  \sum_{d<D_0,\ d\mid P_N(w)}\Bigl||\mathcal B_d|-\frac X{\varphi(d)}\Bigr|\ll J\,N\mathcal L^{-6}+N\mathcal L^{3}z^{-1}\ll N\mathcal L^{-3}.
 \]
@@ -671,7 +679,9 @@ $X\le(n^\ast\mu_P+o(1))N/\mathcal L$, and
 
 (b) The argument is the same with $a=r$, $p=q$ and $\mathcal M$ the set of primes in $[N^{c},N^{c'})$. If
 $A_j\le r<A_{j+1}$, $r<q<r^{1/b}$ and $rq<N$, then $A_j^2\le rq<\min(N,A_{j+1}^{1+1/b})$, and these are the
-numbers $y_j^\pm$; again every $r$ has exactly one index $j$. The remainder and the sieve are unchanged. A
+numbers $y_j^\pm$; again every $r$ has exactly one index $j$. Here no interval is empty: if $[A_j,A_{j+1})$
+contains some $r<N^{c'}\le N^{1/2}$, then $A_j^2<N$ and $A_j^2<A_{j+1}^{1+1/b}$, so $y_j^-<y_j^+\le N$. The remainder
+and the sieve are unchanged, with $\hat y_j^\pm$ as in (a). A
 product $m=rq$ of two primes arises from at most two pairs $(r,q)$, so the pairs counted in $X$ with
 $rq<N\mathcal L^{-2}$ number at most $2N\mathcal L^{-2}$, in place of \eqref{eq:smallprod}. If $(r,q)$ is counted in
 $X$ and
