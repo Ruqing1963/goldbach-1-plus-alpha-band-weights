@@ -69,13 +69,13 @@ has been withdrawn.
 
 ## Changes of 2026-12-28 (after the third internal review, of commit 80f0f45; package `Astra 6.3审稿意见/十四篇论文复审包`, folder `paper12/round3`; verdict: to a specialist check of the mean value theorem)
 
-Text only; no program and no number is changed. The review closed the empty-interval point (Proposition 3.7,
+Text only; no program and no number is changed. The review closed the empty-interval point (switching proposition, now 3.8,
 ceil(y)−1 end points; its own enumeration of 16,641 boundary cases passed) and reran the enclosure with argument 32:
 [0.935864, 0.939884], 1455 patterns, 733 positive.
 
-1. New Remark 3.4 after Lemma 3.3: the exact form of the Pan–Ding mean value theorem that is used (α0 fixed; g real,
+1. New Remark 3.5 after Lemma 3.4: the exact form of the Pan–Ding mean value theorem that is used (α0 fixed; g real,
    |g| ≤ 1, supported on a ≤ N^{1−α0}; g independent of d, l, y but depending on N; constant depending on A and α0
-   only), and how the coefficients of Proposition 3.7 satisfy it (indicator functions g_j of M ∩ [A_j, A_{j+1}),
+   only), and how the coefficients of Proposition 3.8 (switching) satisfy it (indicator functions g_j of M ∩ [A_j, A_{j+1}),
    ≪ log³N of them, fixed class l = N). The uniformity in g is declared part of the quoted statement.
    **Not done:** the statement was read in Li–Liu (arXiv:2606.05224, Lemma 3.1) only; the original
    Pan–Ding 1979 paper was not available, and the uniformity in the coefficient was not checked against it.
