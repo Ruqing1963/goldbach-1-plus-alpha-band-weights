@@ -1,6 +1,6 @@
 # Paper 12 — band weights for Proposition (1+α)
 
-Status 2026-12-26: draft, revised after the internal review of commit 2384bec (version of 2026-12-24).
+Status 2026-12-28: draft, revised after three internal reviews (of commits 2384bec, 95b200c and 80f0f45); not refereed.
 **No exponent below 1.699998 is obtained or claimed.**
 
 ## Files
@@ -66,3 +66,23 @@ has been withdrawn.
 5. The explicit threshold of arXiv:2612.04463 (Theorem 3.12) uses L(s,χ) ≠ 0 for Re s > 1/2 from the
    verification files of a formal proof.
 6. The line "GB-PROJ" (levels displayed in arXiv:2612.04463 §2.1, exponent 1.7875) is a projection only.
+
+## Changes of 2026-12-28 (after the third internal review, of commit 80f0f45; package `Astra 6.3审稿意见/十四篇论文复审包`, folder `paper12/round3`; verdict: to a specialist check of the mean value theorem)
+
+Text only; no program and no number is changed. The review closed the empty-interval point (Proposition 3.7,
+ceil(y)−1 end points; its own enumeration of 16,641 boundary cases passed) and reran the enclosure with argument 32:
+[0.935864, 0.939884], 1455 patterns, 733 positive.
+
+1. New Remark 3.4 after Lemma 3.3: the exact form of the Pan–Ding mean value theorem that is used (α0 fixed; g real,
+   |g| ≤ 1, supported on a ≤ N^{1−α0}; g independent of d, l, y but depending on N; constant depending on A and α0
+   only), and how the coefficients of Proposition 3.7 satisfy it (indicator functions g_j of M ∩ [A_j, A_{j+1}),
+   ≪ log³N of them, fixed class l = N). The uniformity in g is declared part of the quoted statement.
+   **Not done:** the statement was read in Li–Liu (arXiv:2606.05224, Lemma 3.1) only; the original
+   Pan–Ding 1979 paper was not available, and the uniformity in the coefficient was not checked against it.
+2. Section 4.1: one sentence that 1.8897 is not replaced by 1.8896 (exp(−0.935864/8) = 0.8896003…) and that W\* is
+   not claimed to be optimal in the class.
+3. Date line: no review history in the paper.
+
+**Relation to the triple-mark paper** (repository goldbach-twin-triple-mark-band-weights): the two papers share
+the linear-sieve reduction, the switching step and the same quoted mean value theorems. Agreement between their
+constants is therefore not an independent confirmation of either.

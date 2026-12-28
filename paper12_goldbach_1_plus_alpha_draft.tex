@@ -20,7 +20,7 @@
 Scripts, logs and figures accompany this draft (\texttt{goldbach\_1\_plus\_alpha\_opt.py},
 \texttt{verify\_constant\_enclosure.py}); repository:
 \url{https://github.com/Ruqing1963/goldbach-1-plus-alpha-band-weights}.}}
-\date{Draft of 26 December 2026, revised after an internal review of the version of 24 December --- not
+\date{Draft of 28 December 2026 --- not
 refereed. Theorem~\ref{thm:main} is proved in full at level $\frac12$
 (Section~\ref{sec:levelhalf}). Corollary~\ref{cor:chen} rests on this proof and on the computer-assisted
 enclosure of Proposition~\ref{prop:encl}; the other decimal values in Section~\ref{sec:num} are floating-point
@@ -485,6 +485,22 @@ Part (b) is the mean value theorem of Pan and Ding \cite{PD79}, used in the proo
 \cite{PDW}; it is Lemma~3.1 of \cite{LL}. It is essential that $g$ is arbitrary and that the maximum over $y$ is
 inside the sum over $d$.
 
+\begin{remark}[the form of Lemma~\ref{lem:mvt}(b) that is used]\label{rem:mvt}
+Part (b) is a quoted input; it is not reproved here, and we have read it in \cite{LL} only, not in \cite{PD79}. It is
+used once, in the proof of Proposition~\ref{prop:L4}, and exactly in the following form: the exponent $\alpha_0>0$ is
+fixed; the function $g$ is real, $|g(a)|\le1$, supported on $a\le N^{1-\alpha_0}$; $g$ does not depend on $d$, on $l$
+or on $y$, but it does depend on $N$; and the implied constant depends on $A$ and $\alpha_0$ only. Indeed the functions
+to which (b) is applied are the indicator functions $g_j$ of the sets $\mathcal M\cap[A_j,A_{j+1})\cap[1,N^{1-\alpha_0}]$:
+they take the values $0$ and $1$, they are defined by $N$, the pattern and $j$ alone, there are $\ll\mathcal L^{3}$ of
+them for each $N$, and the residue class is the fixed class $l=N$. Since the $g_j$ change with $N$, the bound must be
+uniform in $g$. In the sources the hypothesis is written for a function $f(a)\ll1$ and the uniformity in $f$ is not
+stated as a separate clause. The usual proof (Vaughan's identity for the prime variable, the large sieve for the
+bilinear terms and the Siegel--Walfisz theorem for small moduli) uses the coefficient $f$ only through
+$\sup|f|$ and through the length of its support, which gives the uniform form; we have not repeated that proof, so
+the uniformity in $g$ is to be regarded as part of the quoted statement. The same uniform form is needed wherever
+Chen's switching is applied to a family of coefficients defined by $N$, as in \cite{PDW,LL}.
+\end{remark}
+
 \begin{lemma}[sums over primes]\label{lem:primesums}
 Let $k\ge1$, let $R\subset[\alpha_0,1]^k$ be Jordan measurable and $g$ bounded and Riemann integrable on $R$. For a
 $k$-tuple of primes put $t(p_1,\dots,p_k)=(\log p_j/\mathcal L)_{j\le k}$. Then
@@ -843,7 +859,9 @@ The proof is the program \texttt{verify\_constant\_enclosure.py} with its defaul
 $7$ seconds; output in \texttt{verify\_constant\_enclosure\_32.json}), which shares no
 code with the optimisation script. Its end points for $\Lambda_1(W^\ast)$ are $0.9358649697$ and $0.9398836717$.
 The lower one is smaller than $0.935865$, so six decimals of the lower bound are $0.935864$; and
-$\exp(-0.935864/8)=0.8896003\ldots$, so the proposition does not assert positivity for all $b>0.8896$. The
+$\exp(-0.935864/8)=0.8896003\ldots$, so the proposition does not assert positivity for all $b>0.8896$, and
+$1.8897$ is not replaced by $1.8896$. The proposition concerns the one weight $W^\ast$; it is not asserted that
+$W^\ast$ is optimal in the class of band weights, nor that $0.9358$ is the best constant of the class. The
 identity for $\Lambda_b(W^\ast)$ is the substitution described after Theorem~\ref{thm:main}:
 $\tau_b\ge0.3455$ for $b\ge0.53$. The functions $A_\pm$ are enclosed by monotone step bounds for their delay
 equations on a mesh of width $10^{-5}$. The single marks are bounded above and the pair marks below cell by
