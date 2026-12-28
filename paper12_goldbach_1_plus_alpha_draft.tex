@@ -486,15 +486,30 @@ Part (b) is the mean value theorem of Pan and Ding \cite{PD79}, used in the proo
 inside the sum over $d$.
 
 \begin{remark}[the form of Lemma~\ref{lem:mvt}(b) that is used]\label{rem:mvt}
-Part (b) is a quoted input; it is not reproved here, and we have read it in \cite{LL} only, not in \cite{PD79}. It is
+Part (b) is a quoted input; it is not reproved here. We have not read \cite{PD79}; we have compared (b) with three
+published quotations of it, all of which give it in the form of the book of Pan and Pan
+(\emph{Goldbach Conjecture}, Science Press, 1992, \S8). (1) \cite[Lemma~4.1]{RLi} (there: Corollary~8.2 of that
+book): $g$ a real function with $g(k)\ll1$, the sum over $k\le E(x)$, $(k,d)=1$, where
+$\frac12\le E(x)\ll x^{1-\alpha}$ and $0<\alpha\le1$, the moduli $d\le x^{1/2}(\log x)^{-B}$, the maxima over $y\le x$
+and $(l,d)=1$ inside the sum over $d$, the main term $\varphi(d)^{-1}\#\{kp\le y\}$, and $B(A)=\frac32A+17$. With
+$x=N$, $E(x)=N^{1-\alpha_0}$ this is (b) word for word. (2) \cite[Lemma~3.1 and Conjecture WEH$(\theta)$,
+$\theta\le\frac12$]{LL}: $f(m)\ll1$, $\alpha\in(0,1]$, $m\le x^{1-\alpha}$, $(m,q)=1$, $q\le x^{1/2}(\log x)^{-B}$,
+$B=B(A)$, with the main term $\operatorname{Li}(y/m)/\varphi(q)$. (3) \cite[Lemma~2.3]{Wu04} (there: Corollary~8.12
+of the book): the same hypotheses, the main term $\operatorname{li}(y/m)/\varphi(q)$ and the additional factor
+$\mu(q)^23^{\nu(q)}$ in the sum over $q$. The forms with $\pi(y/m)$ and with $\operatorname{li}(y/m)$ are equivalent
+here: by the prime number theorem the difference is
+$\ll\sum_{d<D_0}\varphi(d)^{-1}\bigl(\sum_{m\le N^{1-\alpha_0}}(N/m)e^{-c\sqrt{\alpha_0\mathcal L/2}}+N^{1-\alpha_0/2}\mathcal L\bigr)\ll N\mathcal L^{-A}$,
+the second term accounting for the $m$ with $y/m<N^{\alpha_0/2}$. The level is $N^{1/2}\mathcal L^{-B}$ in all three,
+and none of them restricts $g$ beyond $g\ll1$ and the length of its support. It is
 used once, in the proof of Proposition~\ref{prop:L4}, and exactly in the following form: the exponent $\alpha_0>0$ is
 fixed; the function $g$ is real, $|g(a)|\le1$, supported on $a\le N^{1-\alpha_0}$; $g$ does not depend on $d$, on $l$
 or on $y$, but it does depend on $N$; and the implied constant depends on $A$ and $\alpha_0$ only. Indeed the functions
 to which (b) is applied are the indicator functions $g_j$ of the sets $\mathcal M\cap[A_j,A_{j+1})\cap[1,N^{1-\alpha_0}]$:
 they take the values $0$ and $1$, they are defined by $N$, the pattern and $j$ alone, there are $\ll\mathcal L^{3}$ of
 them for each $N$, and the residue class is the fixed class $l=N$. Since the $g_j$ change with $N$, the bound must be
-uniform in $g$. In the sources the hypothesis is written for a function $f(a)\ll1$ and the uniformity in $f$ is not
-stated as a separate clause. The usual proof (Vaughan's identity for the prime variable, the large sieve for the
+uniform in $g$. In each of the three quotations above the hypothesis is written as $f(m)\ll1$ (or $g(k)\ll1$) with
+$B=B(A)$ depending on $A$ only (explicitly $\frac32A+17$ in \cite{RLi}), and the uniformity of the implied constant
+over a family of functions with a common bound is not stated as a separate clause in any of them. The usual proof (Vaughan's identity for the prime variable, the large sieve for the
 bilinear terms and the Siegel--Walfisz theorem for small moduli) uses the coefficient $f$ only through
 $\sup|f|$ and through the length of its support, which gives the uniform form; we have not repeated that proof, so
 the uniformity in $g$ is to be regarded as part of the quoted statement. The same uniform form is needed wherever
@@ -987,6 +1002,8 @@ Table~\ref{tab:lp} remain numerical.
 \bibitem{Lichtman} J. D. Lichtman, \emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier}, arXiv:2309.08522, 2023.
 \bibitem{Su} X. Su and ChatGPT, \emph{A sieve deduction at Goldbach $1+1.73808$}, research note, 26 November 2026 (as cited in \cite{GLLSY}; not examined).
 \bibitem{Wei} L. Wei, \emph{A self-contained proof of Proposition $(1-1.67440)$ for the twin prime problem}, Zenodo preprint, 2026 (as cited in \cite{GLLSY}; not examined).
+\bibitem{RLi} R. Li, \emph{Remarks on additive representations of natural numbers}, arXiv:2309.03218v7, 2025.
+\bibitem{Wu04} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith. 114 (2004), 215--273; arXiv:0705.1652v1.
 \bibitem{Wu08} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem. II}, Acta Arith. 131 (2008), 367--387.
 \bibitem{Zhu} W. Zhu, \emph{Theorem $(1+1.70845)$ on the Goldbach Conjecture and theorem $(1-1.67293)$ on the Twin Prime Conjecture}, Zenodo, version 2, 2026 (as cited in \cite{GLLSY}; not examined).
 \end{thebibliography}

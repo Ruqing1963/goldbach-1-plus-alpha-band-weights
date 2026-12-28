@@ -86,3 +86,14 @@ ceil(y)−1 end points; its own enumeration of 16,641 boundary cases passed) and
 **Relation to the triple-mark paper** (repository goldbach-twin-triple-mark-band-weights): the two papers share
 the linear-sieve reduction, the switching step and the same quoted mean value theorems. Agreement between their
 constants is therefore not an independent confirmation of either.
+
+### Literature check of 2026-12-28 (supersedes the "Not done" line of item 1 above)
+
+Lemma 3.4(b) (Pan–Ding) was compared with three public quotations, all in the form of Pan–Pan, *Goldbach Conjecture* §8:
+R. Li, arXiv:2309.03218v7, Lemma 4.1 (g real, g ≪ 1, k ≤ E(x), 1/2 ≤ E(x) ≪ x^{1−α}, main term π-form, B(A) = 3A/2 + 17:
+identical to (b)); Li–Liu, arXiv:2606.05224v2, Lemma 3.1 with Conjecture WEH (Li(y/m) form); Wu, arXiv:0705.1652v1
+(Acta Arith. 114), Lemma 2.3 (li(y/m) form, extra factor μ²(q)3^{ν(q)}). Level, ranges and hypotheses agree; the π- and
+li-forms are equivalent (shown in Remark 3.5). **Result on uniformity:** in none of the three is the uniformity of the
+implied constant over a family of g with a common bound stated as a separate clause (hypothesis "g ≪ 1", B depending on
+A only). Remark 3.5 now says exactly this; the uniform form remains part of the quoted statement. Pan–Ding 1979 and the
+Pan–Pan book themselves were not available. Paper now 20 pp.
