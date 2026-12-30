@@ -20,7 +20,7 @@
 Scripts, logs and figures accompany this draft (\texttt{goldbach\_1\_plus\_alpha\_opt.py},
 \texttt{verify\_constant\_enclosure.py}); repository:
 \url{https://github.com/Ruqing1963/goldbach-1-plus-alpha-band-weights}.}}
-\date{Draft of 28 December 2026 --- not
+\date{Draft of 30 December 2026 --- not
 refereed. Theorem~\ref{thm:main} is proved in full at level $\frac12$
 (Section~\ref{sec:levelhalf}). Corollary~\ref{cor:chen} rests on this proof and on the computer-assisted
 enclosure of Proposition~\ref{prop:encl}; the other decimal values in Section~\ref{sec:num} are floating-point
@@ -290,7 +290,8 @@ this precise for band weights.
 
 \subsection{Sieve functions and level data}
 Let $F,f$ be the functions of the linear sieve and put $A_+(s)=sF(s)/(2e^{\gamma})$, $A_-(s)=sf(s)/(2e^{\gamma})$, so
-that $A_+=1$ on $[1,3]$, $A_-=0$ on $[0,2]$ and $A_\pm'(s)=A_\mp(s-1)/(s-1)$. Let $w$ be the Buchstab function.
+that $A_+=1$ on $[1,3]$, $A_-=0$ on $[0,2]$ and $A_\pm'(s)=A_\mp(s-1)/(s-1)$. Let $w$ be the Buchstab function:
+the continuous function on $[1,\infty)$ with $uw(u)=1$ for $1\le u\le2$ and $(uw(u))'=w(u-1)$ for $u>2$.
 Let $\cA=\{N-p:\ p<N\}$ and $S(\cA_d,z)$ the usual sifting function, sifting by the primes not dividing $N$.
 
 \begin{definition}[level data]\label{def:level}
@@ -333,7 +334,8 @@ and
 \end{equation}
 The first term in the minimum in \eqref{eq:U} is the bound of the linear sieve for the marked sum, the second is
 the bound by switching: the integers $pm$ with $p\sim N^{t}$ and $m$ rough have mass $w((1-t)/\alpha_0)/\alpha_0$ per
-unit of $dt/t$. Taking the minimum band by band, and more generally choosing for each box and each stage of a
+unit of $dt/t$ (Lemma~\ref{lem:buchstab}; since $t\le\frac12$ and $\alpha_0<\frac14$, the argument of $w$ is larger
+than $2$). Taking the minimum band by band, and more generally choosing for each box and each stage of a
 Buchstab decomposition the cheapest admissible bound, is a dynamic programming decomposition; it changes the
 numbers $U_i,P_{ij},\pi_P$ and not the structure of \eqref{eq:Lambda}.
 
@@ -400,10 +402,13 @@ $\sigma_i(b)$ being non-increasing in $b$.
 \emph{(iii).} Under the hypothesis,
 \[
  U_i=\int_{e_i}^{e_{i+1}}\frac{K(t)}{\alpha_0}w\Bigl(\frac{1-t}{\alpha_0}\Bigr)\frac{dt}{t}
- =\sum_{|P|\ge2}n_i(P)\,\pi_P^{(i)}\ \ge\ \sum_{|P|\ge3}n_i(P)\,\pi_P+\sigma_i(0),
+ =\sum_{|P|\ge2}n_i(P)\,\pi_P^{(i)}\ \ge\ \sum_{|P|\ge3}n_i(P)\,\pi_P+\sigma_i(0).
 \]
-because the integral is the price, with a prime of band $i$ distinguished, of all rough integers divisible by
-such a prime, counted with multiplicity $n_i$; the patterns with $|P|=2$ give $\sigma_i(0)\ge\sigma_i(b)$. Let
+The equality in the middle is Lemma~\ref{lem:buchstab}, an identity between integrals which is proved at the end
+of Section~\ref{sec:levelhalf} from the delay equation of $w$ and does not involve the level: the integral is the
+price, with a prime of band $i$ distinguished, of all rough integers divisible by such a prime, counted with
+multiplicity $n_i$. In the inequality we use $\pi_P^{(i)}\ge\pi_P$, and that by the same lemma the patterns with
+$|P|=2$ contribute $\int_{e_i}^{e_{i+1}}K(t)\,dt/(t(1-t))=\sigma_i(0)\ge\sigma_i(b)$. Let
 $(\varphi',\psi)$ be obtained by setting $\varphi_i=0$. Then $W'_P=W_P+\varphi_in_i(P)$, and $[x+c]_+-[x]_+\le c$ for
 $c\ge0$ gives
 \[
@@ -471,49 +476,130 @@ of $A_\pm$,
 \begin{lemma}[mean value theorems]\label{lem:mvt}
 For every $A>0$ there is $B=B(A)>0$ such that, with $D_0=N^{1/2}\mathcal L^{-B}$:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
-\item \textup{(Bombieri--Vinogradov)} $\displaystyle\sum_{d<D_0}\max_{y\le N}\max_{(l,d)=1}\Bigl|\pi(y;d,l)-\frac{\operatorname{li}y}{\varphi(d)}\Bigr|\ll N\mathcal L^{-A}$;
-\item \textup{(Pan--Ding)} for every function $g$ with $|g|\le1$ supported on the integers $a\le N^{1-\alpha_0}$,
+\item \textup{(Bombieri--Vinogradov)} with $\operatorname{li}y=\int_2^y dt/\log t$ for $y\ge2$ and
+$\operatorname{li}y=0$ for $y<2$,
+\[
+ \sum_{d<D_0}\max_{y\le N}\max_{(l,d)=1}\Bigl|\pi(y;d,l)-\frac{\operatorname{li}y}{\varphi(d)}\Bigr|\ll N\mathcal L^{-A};
+\]
+\item \textup{(Pan--Ding)} for every real function $g$ with $|g|\le1$ supported on the integers $a\le N^{1-\alpha_0}$,
 \[
  \sum_{d<D_0}\max_{y\le N}\max_{(l,d)=1}\Bigl|\sum_{(a,d)=1}g(a)\Bigl(\pi(y;a,d,l)-\frac{\pi(y/a)}{\varphi(d)}\Bigr)\Bigr|\ll N\mathcal L^{-A},
 \]
 where $\pi(y;a,d,l)$ is the number of primes $p$ with $ap\le y$ and $ap\equiv l\pmod d$. The implied constant
-does not depend on $g$.
+depends on $A$ and $\alpha_0$ only: it does not depend on $g$, and $g$ may depend on $N$.
 \end{enumerate}
 \end{lemma}
 
-Part (b) is the mean value theorem of Pan and Ding \cite{PD79}, used in the proof of Chen's theorem in
-\cite{PDW}; it is Lemma~3.1 of \cite{LL}. It is essential that $g$ is arbitrary and that the maximum over $y$ is
-inside the sum over $d$.
+Part (a) is the Bombieri--Vinogradov theorem; the convention for $\operatorname{li}y$ below $2$ keeps the
+singularity of the logarithmic integral at $1$ out of the maximum over $y$. Part (b) is the mean value theorem of
+Pan and Ding \cite{PD79}, used in the proof of Chen's theorem in \cite{PDW}. We take it from
+\cite[Lemma~4.1]{RLi}, where it is quoted from \cite[Corollary~8.2]{PP} in the following form.
 
-\begin{remark}[the form of Lemma~\ref{lem:mvt}(b) that is used]\label{rem:mvt}
-Part (b) is a quoted input; it is not reproved here. We have not read \cite{PD79}; we have compared (b) with three
-published quotations of it, all of which give it in the form of the book of Pan and Pan
-(\emph{Goldbach Conjecture}, Science Press, 1992, \S8). (1) \cite[Lemma~4.1]{RLi} (there: Corollary~8.2 of that
-book): $g$ a real function with $g(k)\ll1$, the sum over $k\le E(x)$, $(k,d)=1$, where
-$\frac12\le E(x)\ll x^{1-\alpha}$ and $0<\alpha\le1$, the moduli $d\le x^{1/2}(\log x)^{-B}$, the maxima over $y\le x$
-and $(l,d)=1$ inside the sum over $d$, the main term $\varphi(d)^{-1}\#\{kp\le y\}$, and $B(A)=\frac32A+17$. With
-$x=N$, $E(x)=N^{1-\alpha_0}$ this is (b) word for word. (2) \cite[Lemma~3.1 and Conjecture WEH$(\theta)$,
-$\theta\le\frac12$]{LL}: $f(m)\ll1$, $\alpha\in(0,1]$, $m\le x^{1-\alpha}$, $(m,q)=1$, $q\le x^{1/2}(\log x)^{-B}$,
-$B=B(A)$, with the main term $\operatorname{Li}(y/m)/\varphi(q)$. (3) \cite[Lemma~2.3]{Wu04} (there: Corollary~8.12
-of the book): the same hypotheses, the main term $\operatorname{li}(y/m)/\varphi(q)$ and the additional factor
-$\mu(q)^23^{\nu(q)}$ in the sum over $q$. The forms with $\pi(y/m)$ and with $\operatorname{li}(y/m)$ are equivalent
-here: by the prime number theorem the difference is
-$\ll\sum_{d<D_0}\varphi(d)^{-1}\bigl(\sum_{m\le N^{1-\alpha_0}}(N/m)e^{-c\sqrt{\alpha_0\mathcal L/2}}+N^{1-\alpha_0/2}\mathcal L\bigr)\ll N\mathcal L^{-A}$,
-the second term accounting for the $m$ with $y/m<N^{\alpha_0/2}$. The level is $N^{1/2}\mathcal L^{-B}$ in all three,
-and none of them restricts $g$ beyond $g\ll1$ and the length of its support. It is
-used once, in the proof of Proposition~\ref{prop:L4}, and exactly in the following form: the exponent $\alpha_0>0$ is
-fixed; the function $g$ is real, $|g(a)|\le1$, supported on $a\le N^{1-\alpha_0}$; $g$ does not depend on $d$, on $l$
-or on $y$, but it does depend on $N$; and the implied constant depends on $A$ and $\alpha_0$ only. Indeed the functions
-to which (b) is applied are the indicator functions $g_j$ of the sets $\mathcal M\cap[A_j,A_{j+1})\cap[1,N^{1-\alpha_0}]$:
-they take the values $0$ and $1$, they are defined by $N$, the pattern and $j$ alone, there are $\ll\mathcal L^{3}$ of
-them for each $N$, and the residue class is the fixed class $l=N$. Since the $g_j$ change with $N$, the bound must be
-uniform in $g$. In each of the three quotations above the hypothesis is written as $f(m)\ll1$ (or $g(k)\ll1$) with
-$B=B(A)$ depending on $A$ only (explicitly $\frac32A+17$ in \cite{RLi}), and the uniformity of the implied constant
-over a family of functions with a common bound is not stated as a separate clause in any of them. The usual proof (Vaughan's identity for the prime variable, the large sieve for the
-bilinear terms and the Siegel--Walfisz theorem for small moduli) uses the coefficient $f$ only through
-$\sup|f|$ and through the length of its support, which gives the uniform form; we have not repeated that proof, so
-the uniformity in $g$ is to be regarded as part of the quoted statement. The same uniform form is needed wherever
-Chen's switching is applied to a family of coefficients defined by $N$, as in \cite{PDW,LL}.
+\smallskip
+\noindent\textup{(Q)}\quad\emph{Let $g$ be a real function on the positive integers with $g(k)\ll1$, let
+$0<\alpha\le1$ and $\frac12\le E(x)\ll x^{1-\alpha}$. For every $A>0$ there is a constant $B=B(A)>0$, namely
+$B=\frac32A+17$, such that}
+\[
+ \sum_{d\le x^{1/2}(\log x)^{-B}}\max_{y\le x}\max_{(l,d)=1}\Bigl|\sum_{\substack{k\le E(x)\\ (k,d)=1}}g(k)\Bigl(\pi(y;k,d,l)-\frac{\pi(y;k,1,1)}{\varphi(d)}\Bigr)\Bigr|\ll\frac x{\log^Ax}.
+\]
+
+\noindent Here $\pi(y;k,1,1)=\pi(y/k)$, so that the inequality of (Q) with $x=N$, $\alpha=\alpha_0$ and
+$E(x)=x^{1-\alpha_0}$ is the inequality of (b). In (Q) the function $g$ is given before $x$, and nothing is said
+about the way in which the implied constant depends on $g$. In the proof of Proposition~\ref{prop:L4} the
+functions $g$ are indicator functions of sets defined by $N$, so that (b) is needed with a constant that does not
+depend on $g$. This follows from (Q), because (Q) holds for every bounded real function $g$ and with the same $B$
+for all of them.
+
+\begin{proof}[Proof of Lemma~\ref{lem:mvt}\textup{(b)} from \textup{(Q)}]
+Fix $A>0$, and let $B=B(A)$ be as in (Q). Let $\ell^\infty$ be the Banach space of the bounded real functions on
+the positive integers with the norm $\|g\|=\sup|g|$. For an integer $N\ge3$ put $D_0=N^{1/2}\mathcal L^{-B}$, and
+call a \emph{choice} for $N$ a family $c=(y_d,l_d,\epsilon_d)_{d<D_0}$ of real numbers $y_d\le N$, residue classes
+$l_d$ coprime to $d$ and signs $\epsilon_d\in\{1,-1\}$. Put
+\[
+ T_{N,c}(g)=\frac{\mathcal L^{A}}N\sum_{d<D_0}\epsilon_d\sum_{\substack{a\le N^{1-\alpha_0}\\ (a,d)=1}}g(a)\Bigl(\pi(y_d;a,d,l_d)-\frac{\pi(y_d/a)}{\varphi(d)}\Bigr).
+\]
+This is a linear functional on $\ell^\infty$. It involves the values $g(a)$ with $a\le N$ only, and
+$0\le\pi(y;a,d,l)\le\pi(y/a)\le N/a$ for $y\le N$, so that $|T_{N,c}(g)|\le\mathcal L^{A}D_0(1+\mathcal L)\|g\|$: the
+functional is bounded. Now let $g\in\ell^\infty$ be given. By (Q), applied to this one function with $x=N$ and
+$E(x)=x^{1-\alpha_0}$, there are numbers $C_g$ and $N_g$ such that
+\[
+ |T_{N,c}(g)|\le\frac{\mathcal L^{A}}N\sum_{d<D_0}\max_{y\le N}\max_{(l,d)=1}\Bigl|\sum_{\substack{a\le N^{1-\alpha_0}\\ (a,d)=1}}g(a)\Bigl(\pi(y;a,d,l)-\frac{\pi(y/a)}{\varphi(d)}\Bigr)\Bigr|\le C_g
+\]
+for all $N\ge N_g$ and all choices $c$; for the finitely many $N<N_g$ we have the bound
+$\mathcal L^{A}D_0(1+\mathcal L)\|g\|$. Hence $\sup_{N,c}|T_{N,c}(g)|<\infty$ for every $g\in\ell^\infty$, and by the
+uniform boundedness principle (the theorem of Banach and Steinhaus) the norms are bounded:
+$M=\sup_{N,c}\|T_{N,c}\|<\infty$. The number $M$ depends on $A$, on $\alpha_0$ and on the function $B(A)$ only.
+Finally let $N\ge3$ and let $g$ be real with $|g|\le1$. For each $d<D_0$ the sum over $a$ in (b) takes only
+finitely many values as $y\le N$ and $l$ vary, since it depends on $y$ through the integer part of $y$ and
+vanishes for $y<2$. Choose $y_d$, $l_d$ so that its absolute value is largest, and let $\epsilon_d$ be its sign.
+For this choice $c$ the left side of (b) is $N\mathcal L^{-A}\,T_{N,c}(g)\le M\,N\mathcal L^{-A}$.
+\end{proof}
+
+It is essential that $g$ is arbitrary and that the maxima over $y$ and $l$ are inside the sum over $d$. Not all of
+Lemma~\ref{lem:mvt} is used: in Propositions~\ref{prop:L123} and~\ref{prop:L4} the moduli are squarefree and
+coprime to $N$, and the residue class is $l=N$.
+
+\begin{remark}[the published forms of Lemma~\ref{lem:mvt}(b) and the form that is used]\label{rem:mvt}
+The statement (Q) is a quoted input; it is not reproved here. We have read neither \cite{PD79} nor the book
+\cite{PP}. The statement (Q) and the comparison that follows rest on three published quotations, all of which
+give the theorem in the form of \cite[\S8]{PP}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \cite[Lemma~4.1]{RLi} (there: Corollary~8.2 of \cite{PP}). This is (Q): $g$ a real function with
+$g(k)\ll1$, the sum over $k\le E(x)$, $(k,d)=1$, where $\frac12\le E(x)\ll x^{1-\alpha}$ and $0<\alpha\le1$, all
+moduli $d\le x^{1/2}(\log x)^{-B}$, the maxima over $y\le x$ and $(l,d)=1$ inside the sum over $d$, the main term
+$\varphi(d)^{-1}\#\{p:\ kp\le y\}$, and $B(A)=\frac32A+17$.
+\item \cite[Lemma~3.1]{LL}, which asserts for $\theta\le\frac12$ the statement of Conjecture WEH$(\theta)$ of
+\cite[\S1.3]{LL}: $f(m)\ll1$, $\alpha\in(0,1]$, $m\le x^{1-\alpha}$, $(m,q)=1$, all moduli
+$q\le x^{1/2}/\log^Bx$, $B=B(A)$, and the main term $\operatorname{Li}(y/m)/\varphi(q)$ with
+$\operatorname{Li}(t)=\int_2^tdu/\log u$.
+\item \cite[Lemma~2.3]{Wu04} (there: Corollary~8.12 of \cite{PP}): the same hypotheses, the main term
+$\operatorname{li}(y/m)/\varphi(q)$ with $\operatorname{li}(t)=\int_2^tdu/\log u$, and the additional factor
+$\mu(q)^23^{\nu(q)}$ in the sum over $q$.
+\end{enumerate}
+
+\emph{The moduli.} (1) and (2) are statements for all moduli up to $x^{1/2}(\log x)^{-B}$. In (3) the factor
+$\mu(q)^23^{\nu(q)}$ is $0$ unless $q$ is squarefree, and at least $1$ if it is. So (3) gives the inequality of (b)
+with the sum restricted to the squarefree $d$, and by itself it gives nothing for the other moduli; the inequality
+of (b) for all moduli rests on (1) and (2). In this paper only squarefree moduli occur: (b) is applied to the
+divisors $d<D_0$ of $P_N(w)$ in the proof of Proposition~\ref{prop:L4}. For these each of the three quotations
+suffices.
+
+\emph{The main term.} The forms with $\pi(y/m)$ and with $\operatorname{li}(y/m)$ are equivalent, provided that the
+logarithmic integral is read as the counting function which it replaces, that is, as $0$ for arguments below $2$,
+as in Lemma~\ref{lem:mvt}(a). This convention is needed in (2) and (3): there the maximum is over all $y\le x$
+and $m$ runs up to $x^{1-\alpha}$, so that the arguments $y/m$ include numbers close to $1$, where
+$\int_2^tdu/\log u$ is unbounded, and numbers below $1$, where it is not defined. With the convention, for every
+$y\le N$,
+\[
+ \sum_{m\le N^{1-\alpha_0}}\Bigl|\pi\Bigl(\frac ym\Bigr)-\operatorname{li}\frac ym\Bigr|\ll\sum_{m\le N}\frac Nm\,e^{-c\sqrt{\alpha_0\mathcal L/2}}+N^{1-\alpha_0}N^{\alpha_0/2}.
+\]
+Here the first term comes from the prime number theorem for the $m$ with $y/m\ge N^{\alpha_0/2}$, and the second
+from the trivial bound $O(N^{\alpha_0/2})$ for each of the other $m$, of which there are at most $N^{1-\alpha_0}$.
+Multiplied by $\sum_{d<D_0}1/\varphi(d)\ll\mathcal L$ this is $\ll N\mathcal L^{-A}$, so that the two forms of the
+inequality differ by an admissible amount.
+
+\emph{The form that is used.} Lemma~\ref{lem:mvt}(b) is used once, in the proof of Proposition~\ref{prop:L4}, and
+exactly in the following form: the exponent $\alpha_0>0$ is fixed; the function $g$ is real, $|g(a)|\le1$,
+supported on $a\le N^{1-\alpha_0}$; $g$ does not depend on $d$, on $l$ or on $y$, but it does depend on $N$; the
+moduli are squarefree and coprime to $N$; and the implied constant depends on $A$ and $\alpha_0$ only. Indeed
+the functions to which (b) is applied are the indicator functions $g_j$ of the sets
+$\mathcal M\cap[A_j,A_{j+1})\cap[1,N^{1-\alpha_0}]$: they take the values $0$ and $1$, they are defined by $N$, the
+pattern and $j$ alone, there are $\ll\mathcal L^{3}$ of them for each $N$, and the residue class is the fixed
+class $l=N$.
+
+\emph{Uniformity in $g$.} Since the $g_j$ change with $N$, the bound must be uniform in $g$. None of the three
+quotations states this as a separate clause: the hypothesis is written $g(k)\ll1$ or $f(m)\ll1$, with $B=B(A)$
+depending on $A$ only. On the other hand each of \cite{RLi,LL,Wu04} applies its lemma to the indicator function of
+a set defined by $N$. The proof given after Lemma~\ref{lem:mvt} derives the uniform form from the form for one
+function at a time. It uses two features of (Q): that (Q) holds for every bounded real function, with no further
+condition on $g$, and that $B$, hence the range of the moduli, is the same for all $g$. If the theorem were
+available only for a restricted class of coefficients, or with $B$ depending on $g$, that proof would not apply.
+The constant $M$ which it gives is not explicit; this changes nothing for the results of this paper, which are
+ineffective already through part (a). The usual proof of (Q) (Vaughan's identity for the prime variable, the
+large sieve for the bilinear terms and the Siegel--Walfisz theorem for small moduli) uses the coefficient only
+through $\sup|g|$ and through the length of its support, and would give the uniform form directly; we have not
+repeated that proof. The same uniform form is needed wherever Chen's switching is applied to a family of
+coefficients defined by $N$.
 \end{remark}
 
 \begin{lemma}[sums over primes]\label{lem:primesums}
@@ -747,13 +833,31 @@ for all large even $N$.
 Choose a partition of $[\alpha_0,1)$ in which $J=[c,c')$ is a band. The left side is the number of pairs $(n,p)$
 with $n\in\mathcal N$, $p\mid n$, $p$ in $J$. As in \eqref{eq:exceptional} it is at most
 $\sum_{|P|\ge2}n_J(P)T_P+O(N^{1-\alpha_0})$, which by Proposition~\ref{prop:L4}(a) is at most
-$(8\sum_Pn_J(P)\mu_P+\varepsilon)\HN$. It remains to see that
-$\sum_Pn_J(P)\mu_P=\int_J\alpha_0^{-1}w((1-t)/\alpha_0)\,dt/t$. Both sides are the limit of $\mathcal L/N$ times the
-number of pairs $(n,p)$ with $n\le N$ squarefree without prime factor below $z$, $p\mid n$, $p$ in $J$: the left
-side by Lemma~\ref{lem:primesums}, as in the evaluation of $X$ above, and the right side by Buchstab's formula
-$\#\{m\le y:\ m\text{ has no prime factor below }z\}=(w(\log y/\log z)+o(1))\,y/\log z$, uniformly for
-$z\le y\le N$ \cite[Chapter~III.6]{Ten}, applied to $m=n/p$, and Lemma~\ref{lem:primesums}.
+$(8\sum_Pn_J(P)\mu_P+\varepsilon)\HN$. By Lemma~\ref{lem:buchstab} with $K=1$,
+$\sum_Pn_J(P)\mu_P=\int_J\alpha_0^{-1}w((1-t)/\alpha_0)\,dt/t$.
 \end{proof}
+
+Lemma~\ref{lem:buchstab} is an identity between integrals; its proof uses the delay equation of $w$ and no
+asymptotic formula. Its arithmetic meaning is Buchstab's formula. Let $\Phi(y,z)$ be the number of positive
+integers $m\le y$ without prime factor below $z$, and $u=\log y/\log z$. Then
+\[
+ \Phi(y,z)=\Bigl(w(u)+O\Bigl(\frac1{\log z}\Bigr)\Bigr)\frac y{\log z}\qquad\text{uniformly for }2\le z\le y^{1/2}
+\]
+\cite[Chapter~III.6]{Ten}; there the integers with all prime factors larger than $z$ are counted, and the two
+counts differ by at most $y/z$. For $y=N/p$ with $p$ in $J$ this range contains $z=N^{\alpha_0}$: here
+$u=(1-t)/\alpha_0$ with $t=\log p/\mathcal L<c'\le\frac12$, so that $u$ lies between $1/(2\alpha_0)$ and
+$1/\alpha_0$, and $1/(2\alpha_0)>2$. Summed over the $p$ in $J$ with Lemma~\ref{lem:primesums}, the formula says
+that $N/\mathcal L$ times the right side of Lemma~\ref{lem:buchstab} (with $K=1$) is asymptotically the number
+of pairs $(m,p)$ with $p$ in $J$ and $m\le N/p$ without prime factor below $z$, while $N/\mathcal L$ times the left
+side is asymptotically the number of those pairs for which $m>1$ and $pm$ is squarefree. The two
+numbers differ by the at most $N^{1/2}$ pairs with $m=1$ and by the
+pairs for which $pm$ is not squarefree, which include the pairs with $p\mid m$. Such a product is at most $N$, is
+divisible by $q^2$ for a prime $q\ge z$ and has at most $1/\alpha_0$ prime factors, so that it arises from at most
+$1/\alpha_0$ pairs; hence there are at most $\alpha_0^{-1}\sum_{q\ge z}N/q^2\ll N/z$ of these pairs. This
+interpretation is not used in the proofs. The asymptotic formula does not hold uniformly for $z\le y\le N$: if $z$
+is a composite integer then $\Phi(z,z)=1$, whereas $w(1)\,z/\log z=z/\log z$. It must not be used near $u=1$. In
+\eqref{eq:U}, in Theorem~\ref{thm:main}(iii),(iv) and in Lemma~\ref{lem:buchstab} the argument of $w$ is
+$(1-t)/\alpha_0$ with $t\le\frac12$, which is larger than $2$.
 
 \begin{proof}[End of the proof of Theorem~\ref{thm:main}(i) at level $\frac12$]
 It remains to prove \eqref{eq:L2} with the minimum in \eqref{eq:U}. Since both terms of the minimum are
@@ -782,12 +886,80 @@ $(uw(u))'=w(u-1)$ for $u>2$; if $w\ge\frac12$ on $[1,u_0]$, then for $2\le u\le 
 $uw(u)\ge1+\frac12(u-2)=\frac u2$. Here $u=(1-t)/\alpha_0\ge1$.
 \end{proof}
 
+The last lemma of this section is the identity between the pattern masses and Buchstab's function that was used
+in the proof of Theorem~\ref{thm:main}(iii) and in the proof of Proposition~\ref{prop:switchmark}. It does not
+depend on the level, and its proof uses nothing from this section.
+
+\begin{lemma}[pattern masses and Buchstab's function]\label{lem:buchstab}
+Let the bands be any partition of $[\alpha_0,1)$ into finitely many intervals $[e,e')$, let $J=[c,c')$ be one of
+them, with $c'\le\frac12$, and let $K$ be a bounded Riemann integrable function on $J$. For a pattern $P$ that
+contains $J$ let $\pi_P^{(J)}$ be the integral defining $\mu_P$ with the extra factor $K(t_j)$, where $t_j$ is a
+variable in the band $J$. Then
+\[
+ \sum_{|P|\ge2}n_J(P)\,\pi_P^{(J)}=\int_JK(t)\,\frac1{\alpha_0}\,w\Bigl(\frac{1-t}{\alpha_0}\Bigr)\frac{dt}t ,
+\]
+and the patterns with $|P|=2$ contribute $\int_JK(t)\,dt/(t(1-t))$ to the left side. In particular
+$\sum_{|P|\ge2}n_J(P)\,\mu_P=\int_J\alpha_0^{-1}w((1-t)/\alpha_0)\,dt/t$.
+\end{lemma}
+
+\begin{proof}
+For $k\ge2$ let $\Delta_k$ be the set of the $(t_1,\dots,t_k)$ with $t_j\ge\alpha_0$ for all $j$ and
+$t_1+\dots+t_k=1$, and let $\nu_k$ be the measure $dt_1\cdots dt_{k-1}/(t_1\cdots t_k)$ on $\Delta_k$. It is
+invariant under the permutations of the $k$ coordinates: the density is symmetric, and replacing the coordinate
+$t_j$ by $t_k=1-t_1-\dots-t_{k-1}$ is a change of variables of determinant $\pm1$. A pattern $P$ with $|P|=k$ can
+be written as a sequence of bands $(\beta_1,\dots,\beta_k)$ in $k!/\prod_in_i(P)!$ ways. The sets
+$\{t\in\Delta_k:\ t_j\in\beta_j\text{ for all }j\}$ that belong to different sequences, of the same pattern or of
+different ones, are disjoint, and together they cover $\Delta_k$. By definition $\prod_in_i(P)!\,\mu_P$ is the
+measure of one of these sets, and $\prod_in_i(P)!\,\pi_P^{(J)}$ is the integral over it of $K(t_j)$ for one $j$
+with $\beta_j=J$; by the invariance this integral does not depend on the choice of $j$ or of the sequence. Hence
+the symmetric function $\kappa(t)=\sum_{j\le k,\ t_j\in J}K(t_j)$ has the integral
+$\prod_in_i(P)!\,n_J(P)\,\pi_P^{(J)}$ over each of the sets that belong to $P$. Summing over the sequences and
+over the patterns, and using the symmetry once more,
+\[
+ \sum_{|P|=k}n_J(P)\,\pi_P^{(J)}=\frac1{k!}\int_{\Delta_k}\kappa\,d\nu_k
+ =\frac1{(k-1)!}\int_{\Delta_k,\ t_1\in J}K(t_1)\,d\nu_k=\int_JK(t)\,\rho_{k-1}(1-t)\,\frac{dt}t ,
+\]
+where for $v>0$ we put $\rho_1(v)=1/v$ if $v\ge\alpha_0$, $\rho_1(v)=0$ if $v<\alpha_0$, and for $m\ge2$
+\[
+ \rho_m(v)=\frac1{m!}\int_{s_1,\dots,s_m\ge\alpha_0,\ s_1+\dots+s_m=v}\frac{ds_1\cdots ds_{m-1}}{s_1\cdots s_m};
+\]
+in the last step $t=t_1$ and $(s_1,\dots,s_{k-1})=(t_2,\dots,t_k)$. Note that $\rho_m(v)=0$ for $v<m\alpha_0$, and
+that $1-t>\frac12>\alpha_0$ for $t\in J$, so that the term $k=2$ is $\int_JK(t)\,dt/(t(1-t))$. It remains to show
+that $F(v)=\sum_{m\ge1}\rho_m(v)$ is equal to $\alpha_0^{-1}w(v/\alpha_0)$ for $v\ge\alpha_0$.
+
+Let $m\ge2$. On the set of integration we have $v=s_1+\dots+s_m$, hence
+\[
+ \frac v{s_1\cdots s_m}=\sum_{l\le m}\ \prod_{j\ne l}\frac1{s_j},
+\]
+and by symmetry the $m$ terms on the right have the same integral. We take $l=m$ and integrate first over the
+$(s_1,\dots,s_{m-1})$ with a given sum $r$:
+\[
+ v\,\rho_m(v)=\frac1{(m-1)!}\int_{\substack{s_1,\dots,s_{m-1}\ge\alpha_0\\ s_1+\dots+s_{m-1}\le v-\alpha_0}}\frac{ds_1\cdots ds_{m-1}}{s_1\cdots s_{m-1}}
+ =\int_0^{v-\alpha_0}\rho_{m-1}(r)\,dr .
+\]
+We sum this over $m\ge2$. Since $v\rho_1(v)=1$ for $v\ge\alpha_0$ and $F=0$ on $(0,\alpha_0)$,
+\[
+ vF(v)=1+\int_{\alpha_0}^{v-\alpha_0}F(r)\,dr\qquad(v\ge\alpha_0),
+\]
+where the integral is $0$ if $v\le2\alpha_0$. Therefore $G(u)=\alpha_0F(\alpha_0u)$ satisfies
+$uG(u)=1+\int_1^{u-1}G(x)\,dx$ for $u\ge1$, the integral being $0$ for $u\le2$. This equation has only one
+solution on $[1,\infty)$: it gives $G$ on $[1,2]$, and then on $[n,n+1]$ from the values on $[1,n]$. Buchstab's
+function is a solution, because $uw(u)=1$ on $[1,2]$ and $(uw(u))'=w(u-1)$ for $u>2$. Hence $G=w$.
+\end{proof}
+
 \section{Computation}\label{sec:num}
 
 The script \texttt{goldbach\_1\_plus\_alpha\_opt.py} runs on one thread in about $95$ seconds. It integrates
 the delay equations for $A_\pm$ and $w$ with step $10^{-3}$, computes the pattern masses by discrete convolution
 on a grid of mesh $1/2000$, and solves the linear programme with the dual simplex method. The sum of all
-pattern masses is compared with $w(1/\alpha_0)/\alpha_0$; the two agree to five decimals in every run.
+pattern masses is compared with $w(1/\alpha_0)/\alpha_0$; the two agree to five decimals in every run. (With the
+mass $1$ of the primes included, this is the case $v=1$ of the series $F(v)=\alpha_0^{-1}w(v/\alpha_0)$ in the proof
+of Lemma~\ref{lem:buchstab}.) The identity of Lemma~\ref{lem:buchstab} itself is checked in floating point, band
+by band, by the script \texttt{check\_pattern\_mass\_identity.py} (one thread, a few seconds), for the partition of
+Table~\ref{tab:weight} and a second one, with $K=1$ and with $K(t)=4/(1-t)$: on cells of width $1/16000$ the two
+sides differ by less than $2\cdot10^{-4}$ in relative terms, and the differences are halved on cells of half the
+width. The same script lists exact values of $\Phi(y,z)$ for $u$ near $1$. It is a check and not part of any
+proof.
 
 \begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{lrr}\toprule
@@ -1006,5 +1178,6 @@ Table~\ref{tab:lp} remain numerical.
 \bibitem{Wu04} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith. 114 (2004), 215--273; arXiv:0705.1652v1.
 \bibitem{Wu08} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem. II}, Acta Arith. 131 (2008), 367--387.
 \bibitem{Zhu} W. Zhu, \emph{Theorem $(1+1.70845)$ on the Goldbach Conjecture and theorem $(1-1.67293)$ on the Twin Prime Conjecture}, Zenodo, version 2, 2026 (as cited in \cite{GLLSY}; not examined).
+\bibitem{PP} C. D. Pan, C. B. Pan, \emph{Goldbach Conjecture}, Science Press, Beijing, 1992 (not seen; quoted through \cite{RLi,LL,Wu04}).
 \end{thebibliography}
 \end{document}

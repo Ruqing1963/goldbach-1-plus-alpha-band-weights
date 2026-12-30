@@ -1,0 +1,81 @@
+check_pattern_mass_identity.py, argument 8 (cells of width 1/16000); floating point, not a proof
+Buchstab's function: w(2) = 0.50000000 (exact 0.5), w(3) = 0.56438239 (exact (1+log 2)/3 = 0.56438239), w(10) = 0.56145948 (e^-gamma = 0.56145948)
+
+Part 1 (K = 1), partition of W*: alpha0 = 151/2000, band edges /2000 = [151, 211, 286, 331, 391, 429, 667, 691, 2000]
+   patterns with |P| >= 2: 1463, largest |P| = 13
+   1 + sum of all pattern masses = 7.436745 ;  w(1/alpha0)/alpha0 = 7.436549
+   band J              sum n_J(P) mu_P    int_J w((1-t)/a0)/(a0 t) dt    difference
+   [0.0755, 0.1055)         2.488181         2.488108   +7.26e-05
+   [0.1055, 0.1430)         2.261773         2.261705   +6.81e-05
+   [0.1430, 0.1655)         1.086711         1.086677   +3.37e-05
+   [0.1655, 0.1955)         1.238888         1.238849   +3.95e-05
+   [0.1955, 0.2145)         0.689758         0.689735   +2.25e-05
+   [0.2145, 0.3335)         3.282110         3.281996   +1.14e-04
+   [0.3335, 0.3455)         0.262890         0.262880   +9.38e-06
+   largest relative difference: 3.6e-05
+
+Part 1 (K = 1), second partition: alpha0 = 200/2000, band edges /2000 = [200, 360, 600, 1000, 2000]
+   patterns with |P| >= 2: 56, largest |P| = 9
+   1 + sum of all pattern masses = 5.614740 ;  w(1/alpha0)/alpha0 = 5.614595
+   band J              sum n_J(P) mu_P    int_J w((1-t)/a0)/(a0 t) dt    difference
+   [0.1000, 0.1800)         3.300282         3.300184   +9.82e-05
+   [0.1800, 0.3000)         2.868176         2.868079   +9.70e-05
+   [0.3000, 0.5000)         2.868186         2.868076   +1.10e-04
+   largest relative difference: 3.8e-05
+
+Part 2 (K = 1, distinguished variable eliminated), partition of W*
+   band J              sum n_J(P) pi_P^(J)    int_J K w((1-t)/a0)/(a0 t) dt    difference
+   [0.0755, 0.1055)         2.488546         2.488108   +4.38e-04
+   [0.1055, 0.1430)         2.261994         2.261705   +2.89e-04
+   [0.1430, 0.1655)         1.086788         1.086677   +1.10e-04
+   [0.1655, 0.1955)         1.238956         1.238849   +1.08e-04
+   [0.1955, 0.2145)         0.689788         0.689735   +5.26e-05
+   [0.2145, 0.3335)         3.282189         3.281996   +1.93e-04
+   [0.3335, 0.3455)         0.262892         0.262880   +1.21e-05
+   largest relative difference: 1.8e-04
+
+Part 2 (K(t) = 4/(1-t), distinguished variable eliminated), partition of W*
+   band J              sum n_J(P) pi_P^(J)    int_J K w((1-t)/a0)/(a0 t) dt    difference
+   [0.0755, 0.1055)        10.935438        10.933704   +1.73e-03
+   [0.1055, 0.1430)        10.321893        10.320760   +1.13e-03
+   [0.1430, 0.1655)         5.138540         5.138113   +4.27e-04
+   [0.1655, 0.1955)         6.044866         6.044456   +4.10e-04
+   [0.1955, 0.2145)         3.470087         3.469890   +1.97e-04
+   [0.2145, 0.3335)        18.015365        18.014697   +6.68e-04
+   [0.3335, 0.3455)         1.592003         1.591967   +3.56e-05
+   largest relative difference: 1.6e-04
+
+Part 2 (K(t) = 4/(1-t), distinguished variable eliminated), second partition
+   band J              sum n_J(P) pi_P^(J)    int_J K w((1-t)/a0)/(a0 t) dt    difference
+   [0.1000, 0.1800)        15.292918        15.291396   +1.52e-03
+   [0.1800, 0.3000)        15.026477        15.025770   +7.06e-04
+   [0.3000, 0.5000)        19.029187        19.028917   +2.70e-04
+   largest relative difference: 1.0e-04
+
+Part 3: sum_m rho_m(v) against w(v/alpha0)/alpha0, alpha0 = 151/2000
+   v = 0.1000  u = v/alpha0 =  1.3245   sum rho_m = 10.000000   w(u)/alpha0 = 10.000000   difference -8.81e-10
+   v = 0.2000  u = v/alpha0 =  2.6490   sum rho_m = 7.500865   w(u)/alpha0 = 7.500865   difference -3.94e-09
+   v = 0.3455  u = v/alpha0 =  4.5762   sum rho_m = 7.437291   w(u)/alpha0 = 7.436808   difference +4.84e-04
+   v = 0.5000  u = v/alpha0 =  6.6225   sum rho_m = 7.437056   w(u)/alpha0 = 7.436549   difference +5.07e-04
+   v = 0.6545  u = v/alpha0 =  8.6689   sum rho_m = 7.437038   w(u)/alpha0 = 7.436549   difference +4.89e-04
+   v = 0.8490  u = v/alpha0 = 11.2450   sum rho_m = 7.437016   w(u)/alpha0 = 7.436549   difference +4.66e-04
+   v = 1.0000  u = v/alpha0 = 13.2450   sum rho_m = 7.437001   w(u)/alpha0 = 7.436549   difference +4.51e-04
+
+Part 4: Phi(y,z) = #{m <= y : no prime factor below z}; the formula w(u) y/log z is not uniform near u = 1
+   y = z = 50 (composite): Phi(z,z) = 1, w(1) z/log z = 12.781
+   y = z = 100 (composite): Phi(z,z) = 1, w(1) z/log z = 21.715
+   y = z = 200 (composite): Phi(z,z) = 1, w(1) z/log z = 37.748
+   y = 2000000:
+       u          z   Phi(y,z)   w(u) y/log z    ratio   (w(u) y - z)/log z    ratio
+    1.00  2000000.0          1       137848.7   0.0000                 0.0        -
+    1.02  1504805.6      34423       137848.7   0.2497             32056.6   1.0738
+    1.10   534821.8     104749       137848.7   0.7599             97300.3   1.0766
+    1.30    70298.5     141967       137848.7   1.0299            131549.9   1.0792
+    1.60     8672.5     147855       137848.7   1.0726            136892.3   1.0801
+    2.00     1414.2     148711       137848.7   1.0788            137653.8   1.0803
+    2.50      331.4     188341       193741.6   0.9721            193684.5   0.9724
+    3.00      126.0     230521       233398.2   0.9877            233372.1   0.9878
+    4.00       37.6     297411       309585.2   0.9607            309574.8   0.9607
+
+largest relative differences, Parts 1-3: 3.6e-05, 3.8e-05, 1.8e-04, 1.6e-04, 1.0e-04, 6.8e-05
+time 2.6s
