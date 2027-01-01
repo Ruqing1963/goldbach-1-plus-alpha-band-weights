@@ -203,3 +203,13 @@ DOI; it begins "Not refereed." and its wording is otherwise unchanged. The first
 the page breaks have moved up by a few lines (p. 22 now ends with reference [9]; before, with [4]); still 23 pp. No
 statement, proof, number, numbering or program is changed. Where earlier sections of this file say "date line", this
 footnote is meant. The same change was made in Paper 13.
+
+## Change of 2027-01-01 (date line removed)
+
+The line "Preprint, 30 December 2026" under the author is removed: the record at Zenodo states the type (preprint)
+and the date of publication (2027-01-01). The status note ("Not refereed. Theorem 1.1 is proved in full at level
+1/2 ...") is now a footnote to the title and is printed first at the bottom of the first page; the footnote with the
+address, the repository and the DOI follows it. The wording of both is unchanged. The paper itself now carries no
+date; its text is that of 2026-12-30 (commit c761c72) with the first-page changes described above. Pages 1–3 break
+a line or two earlier, from p. 4 on the pages are as in commit 8ff5685; 23 pp. No statement, proof, number,
+numbering or program is changed. The same change was made in Paper 13.
