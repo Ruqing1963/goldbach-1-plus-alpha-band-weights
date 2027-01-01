@@ -3,6 +3,9 @@
 Status 2026-12-30: draft, revised after four internal reviews (of commits 2384bec, 95b200c, 80f0f45 and 7c7fda6); not refereed.
 **No exponent below 1.699998 is obtained or claimed.**
 
+Zenodo: DOI [10.5281/zenodo.25868169](https://doi.org/10.5281/zenodo.25868169) (reserved on 2027-01-01; the link
+resolves once the record is published). The DOI is printed in the footnote of the first page of the paper.
+
 ## Files
 - `paper12_goldbach_1_plus_alpha_draft.tex/.pdf` — draft, 23 pp.
 - `goldbach_1_plus_alpha_opt.py` — single thread, about 95 s. Writes `.json` and `.log`. Floating point, exploratory.
@@ -174,3 +177,9 @@ remarks, equations (3.1)–(3.16), tables, figures, references [1]–[15]). Adde
 whose wording changed: Lemma 3.4 ((a): convention for li below 2; (b): "real function", constant depending on A and α0
 only; displays unchanged) and Remark 3.5 (rewritten). Proofs changed: Theorem 1.1(iii) (cites Lemma 3.11),
 Lemma 3.4(b) (new derivation of the uniformity), Proposition 3.9.
+
+## Change of 2027-01-01 (Zenodo DOI)
+
+The reserved DOI 10.5281/zenodo.25868169 is added to the first-page footnote of the paper, after the address of the
+repository. Nothing else is changed: the date line (30 December 2026), every statement, proof and number, the
+numbering, the programs and their logs are those of commit c761c72; 23 pp.
