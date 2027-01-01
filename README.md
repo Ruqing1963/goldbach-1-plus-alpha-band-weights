@@ -1,13 +1,14 @@
 # Paper 12 — band weights for Proposition (1+α)
 
-Status 2026-12-30: draft, revised after four internal reviews (of commits 2384bec, 95b200c, 80f0f45 and 7c7fda6); not refereed.
+Status 2027-01-01: preprint (text of 2026-12-30), revised after four internal reviews (of commits 2384bec, 95b200c, 80f0f45 and 7c7fda6); not refereed.
 **No exponent below 1.699998 is obtained or claimed.**
 
 Zenodo: DOI [10.5281/zenodo.25868169](https://doi.org/10.5281/zenodo.25868169) (reserved on 2027-01-01; the link
 resolves once the record is published). The DOI is printed in the footnote of the first page of the paper.
 
 ## Files
-- `paper12_goldbach_1_plus_alpha_draft.tex/.pdf` — draft, 23 pp.
+- `paper12_goldbach_1_plus_alpha.tex/.pdf` — the paper, 23 pp. (until commit 32c44e9 the two files were named
+  `paper12_goldbach_1_plus_alpha_draft.tex/.pdf`).
 - `goldbach_1_plus_alpha_opt.py` — single thread, about 95 s. Writes `.json` and `.log`. Floating point, exploratory.
 - `verify_constant_enclosure.py` — independent check of the level-1/2 constant, single thread, 7 s
   (argument = mesh multiplier, default 32); writes `verify_constant_enclosure_<arg>.json/.log`.
@@ -29,7 +30,7 @@ Proposition 4.1 (enclosure). Equations (3.1)–(3.16) as before, in particular (
 conversion to H_N, (3.12) remainder. Table 6 is the weight W\*. Older sections of this file use the numbers that
 were current when they were written.
 
-## What is in the draft
+## What is in the paper
 - Theorem 1.1 (proved in full at level 1/2 from the linear sieve, Bombieri–Vinogradov, Pan–Ding): for band weights the
   lower bound is a concave piecewise linear functional (a linear programme); switching a marked sum never helps;
   transfer identity C(b) = C(1) − 8 log(1/b) at level 1/2 **when the fixed partition has a band edge t\* with
@@ -183,3 +184,12 @@ Lemma 3.4(b) (new derivation of the uniformity), Proposition 3.9.
 The reserved DOI 10.5281/zenodo.25868169 is added to the first-page footnote of the paper, after the address of the
 repository. Nothing else is changed: the date line (30 December 2026), every statement, proof and number, the
 numbering, the programs and their logs are those of commit c761c72; 23 pp.
+
+## Change of 2027-01-01 (file name; "draft" removed)
+
+The paper is renamed from `paper12_goldbach_1_plus_alpha_draft.tex/.pdf` to `paper12_goldbach_1_plus_alpha.tex/.pdf`.
+Two wordings on the first page follow the name: the date line reads "Preprint, 30 December 2026 --- not refereed"
+(was "Draft of 30 December 2026 --- not refereed"), and the footnote reads "accompany this paper" (was "this
+draft"). The paper is still not refereed, and the section "Open points" stands as written. No statement,
+proof, number or program is changed; 23 pp. Sections of this file written before this date say "draft" where the
+paper is meant.
