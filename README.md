@@ -193,3 +193,13 @@ Two wordings on the first page follow the name: the date line reads "Preprint, 3
 draft"). The paper is still not refereed, and the section "Open points" stands as written. No statement,
 proof, number or program is changed; 23 pp. Sections of this file written before this date say "draft" where the
 paper is meant.
+
+## Change of 2027-01-01 (status note moved from the date line to a first-page footnote)
+
+The line under the author now reads "Preprint, 30 December 2026" only. The status note that followed it there
+("Theorem 1.1 is proved in full at level 1/2 ... No exponent below the value 1.699998 of [7] is claimed") is a
+footnote to that line at the bottom of the first page, below the footnote with the address, the repository and the
+DOI; it begins "Not refereed." and its wording is otherwise unchanged. The first page has more room for the text, so
+the page breaks have moved up by a few lines (p. 22 now ends with reference [9]; before, with [4]); still 23 pp. No
+statement, proof, number, numbering or program is changed. Where earlier sections of this file say "date line", this
+footnote is meant. The same change was made in Paper 13.
